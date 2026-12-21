@@ -1,0 +1,128 @@
+# =============================================================================
+#  Build Unsigned IPA — rclone-gui-ios
+#
+#  このワークフローは GitHub Actions の macOS ランナー上で
+#  「Rclone GUI」アプリをビルドし、未署名の .ipa ファイルを
+#  Artifact としてアップロードします。
+#
+#  使い方:
+#    1. リポジトリをフォーク(または自分のリポジトリにコピー)
+#    2. このファイルを .github/workflows/build-ipa.yml として配置
+#    3. [Actions] タブ → 「Build Unsigned IPA」 → [Run workflow]
+#    4. 完了後(約30〜45分)、実行ページ下部の Artifacts から
+#       「RcloneGUI-unsigned-ipa」をダウンロード(ZIP内に .ipa があります)
+#
+#  ⚠ 未署名IPAは iPhone に直接インストールできません。
+#    - 無料のApple IDで入れる場合: Sideloadly / AltStore で再署名
+#      (7日ごとに再署名が必要)
+#    - Apple Developer Program(有料)の場合: 自分の証明書で codesign、
+#      またはリポジトリ同梱の scripts/release-archive.sh --export adhoc を利用
+#
+#  ⚠ アプリのデプロイターゲットは iOS 26.4 以上です。
+#     それより古い iOS の端末にはインストールできません。
+# =============================================================================
+
+name: Build Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      rclone_tag:
+        description: "rclone tag used to build RcloneKit.xcframework"
+        required: false
+        default: "v1.74.3"
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ipa:
+    name: Build unsigned IPA (macOS)
+    # リポジトリ公式の ios.yml と同じ macos-15 ランナーを使用
+    runs-on: macos-15
+    timeout-minutes: 120
+
+    env:
+      PROJECT: "Rclone GUI.xcodeproj"
+      SCHEME: "Rclone GUI"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode (.xcode-version を優先、無ければ既定)
+        run: |
+          WANT=$(tr -d '[:space:]' < .xcode-version)
+          for d in /Applications/Xcode*.app; do
+            V=$(defaults read "$d/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "?")
+            echo "  $d → $V"
+          done
+          MATCHED=$(ls -d /Applications/Xcode_${WANT}*.app 2>/dev/null | head -1 || true)
+          if [ -n "$MATCHED" ]; then
+            sudo xcode-select -s "$MATCHED"
+            echo "Selected pinned Xcode: $MATCHED"
+          else
+            echo "Pinned Xcode ${WANT} not found — using runner default."
+          fi
+          xcodebuild -version
+
+      - name: Install Go (build-rclone.sh に必要、>= 1.22)
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: scripts/rclone-bridge/go.sum
+
+      - name: Build RcloneKit.xcframework (gomobile / rclone — 約20分)
+        run: ./scripts/build-rclone.sh "${{ inputs.rclone_tag || 'v1.74.3' }}"
+
+      - name: Verify framework exists
+        run: |
+          test -d "Frameworks/RcloneKit.xcframework" || {
+            echo "ERROR: RcloneKit.xcframework was not built"; exit 1;
+          }
+          du -sh Frameworks/RcloneKit.xcframework
+
+      - name: Archive (unsigned, generic iOS device)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/RcloneGUI.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: Verify archive structure
+        run: |
+          APP="build/RcloneGUI.xcarchive/Products/Applications/Rclone GUI.app"
+          if [ ! -d "$APP" ]; then
+            echo "ERROR: archive missing the .app bundle"
+            ls -la "build/RcloneGUI.xcarchive/Products/Applications/" || true
+            exit 1
+          fi
+          echo "Archive OK:"
+          du -sh "$APP"
+          ls "$APP/PlugIns" 2>/dev/null || true
+
+      - name: Package unsigned IPA (Payload zip)
+        run: |
+          APP="build/RcloneGUI.xcarchive/Products/Applications/Rclone GUI.app"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry "RcloneGUI-unsigned.ipa" Payload
+          ls -lh "RcloneGUI-unsigned.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RcloneGUI-unsigned-ipa
+          path: build/RcloneGUI-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
