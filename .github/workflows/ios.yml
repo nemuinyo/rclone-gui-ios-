@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build-and-test:
     name: Build & test (iOS Simulator)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 25
 
     env:
@@ -63,7 +63,7 @@ jobs:
 
   archive-dry-run:
     name: Archive (dry run, unsigned)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 25
     needs: build-and-test
 
@@ -108,7 +108,7 @@ jobs:
     # textInputAutocapitalization, UIPasteboard, UIActivityViewController) ne
     # cassaient donc qu'à l'archive macOS Xcode Cloud. Ce job compile la cible
     # macOS à chaque PR pour attraper ces régressions plus tôt.
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 25
 
     env:
@@ -135,7 +135,7 @@ jobs:
 
   transparency-guard:
     name: Glass Engine — garde « 0 appel maison »
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 5
 
     steps:
@@ -151,7 +151,7 @@ jobs:
     # ne bloque pas les PR. Le mainteneur régénère le manifeste via
     # `scripts/verify-reproducible.sh --record` après un build propre.
     if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
 
     steps:
