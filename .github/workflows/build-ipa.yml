@@ -1,5 +1,5 @@
 # =============================================================================
-#  Build Unsigned IPA — rclone-gui-ios  (v2: macos-26 対応版)
+#  Build Unsigned IPA — rclone-gui-ios  (v3: xcode-27 ランナー版)
 #
 #  このワークフローは GitHub Actions の macOS ランナー上で
 #  「Rclone GUI」アプリをビルドし、未署名の .ipa ファイルを
@@ -12,11 +12,13 @@
 #    3. 完了後(約30〜45分)、実行ページ下部の Artifacts から
 #       「RcloneGUI-unsigned-ipa」をダウンロード(ZIP内に .ipa があります)
 #
-#  【重要】ランナーは macos-26 を使用します。
-#    このプロジェクトはデプロイターゲット iOS 26.4/26.5・macOS 26.4 で、
-#    旧 macos-15 イメージの最大 SDK は 26.3 のためビルドできません
-#    (iOS CI の exit 70 / 65 はこれが原因)。
-#    macos-26 は Xcode 26.6 標準搭載のため要件を満たします。
+#  【ランナーについて】
+#    リポジトリの .xcode-version は 27.0 のため、Xcode 27.0 が確実に入っている
+#    「xcode-27」イメージを使用します(SDK 27 >= 要求 26.5 で余裕あり)。
+#    ※ macos-26(Xcode 26.6 標準)でもビルド自体は可能です。
+#      xcode-27 でランナー確保が長時間失敗する場合は macos-26 に戻してください。
+#      (旧 macos-15 は最大 SDK 26.3 で要求 26.4/26.5 を満たさず、
+#       iOS CI の exit 70 / 65 の原因だったため使用しません)
 #
 #  ⚠ 未署名IPAは iPhone に直接インストールできません。
 #    - 無料のApple IDで入れる場合: Sideloadly / AltStore で再署名
@@ -45,8 +47,9 @@ concurrency:
 jobs:
   build-ipa:
     name: Build unsigned IPA (macOS)
-    # プロジェクトの SDK 要件(iOS/macOS 26.4+)を満たすのは macos-26 以降
-    runs-on: macos-26
+    # .xcode-version(27.0) に一致する Xcode を含む xcode-27 イメージ
+    # (確保が続けて失敗する場合は macos-26 に戻してもビルド可能)
+    runs-on: xcode-27
     timeout-minutes: 120
 
     env:
