@@ -1,16 +1,22 @@
 # =============================================================================
-#  Build Unsigned IPA — rclone-gui-ios
+#  Build Unsigned IPA — rclone-gui-ios  (v2: macos-26 対応版)
 #
 #  このワークフローは GitHub Actions の macOS ランナー上で
 #  「Rclone GUI」アプリをビルドし、未署名の .ipa ファイルを
 #  Artifact としてアップロードします。
 #
 #  使い方:
-#    1. リポジトリをフォーク(または自分のリポジトリにコピー)
-#    2. このファイルを .github/workflows/build-ipa.yml として配置
-#    3. [Actions] タブ → 「Build Unsigned IPA」 → [Run workflow]
-#    4. 完了後(約30〜45分)、実行ページ下部の Artifacts から
+#    1. .github/workflows/build-ipa.yml として配置(v1からの差し替え)
+#    2. [Actions] タブ → 「Build Unsigned IPA」 → [Run workflow]
+#       ※ push では自動実行されません(手動トリガー専用)
+#    3. 完了後(約30〜45分)、実行ページ下部の Artifacts から
 #       「RcloneGUI-unsigned-ipa」をダウンロード(ZIP内に .ipa があります)
+#
+#  【重要】ランナーは macos-26 を使用します。
+#    このプロジェクトはデプロイターゲット iOS 26.4/26.5・macOS 26.4 で、
+#    旧 macos-15 イメージの最大 SDK は 26.3 のためビルドできません
+#    (iOS CI の exit 70 / 65 はこれが原因)。
+#    macos-26 は Xcode 26.6 標準搭載のため要件を満たします。
 #
 #  ⚠ 未署名IPAは iPhone に直接インストールできません。
 #    - 無料のApple IDで入れる場合: Sideloadly / AltStore で再署名
@@ -39,8 +45,8 @@ concurrency:
 jobs:
   build-ipa:
     name: Build unsigned IPA (macOS)
-    # リポジトリ公式の ios.yml と同じ macos-15 ランナーを使用
-    runs-on: macos-15
+    # プロジェクトの SDK 要件(iOS/macOS 26.4+)を満たすのは macos-26 以降
+    runs-on: macos-26
     timeout-minutes: 120
 
     env:
@@ -51,21 +57,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode (.xcode-version を優先、無ければ既定)
+      - name: Select Xcode (.xcode-version 優先、無ければ最新)
         run: |
-          WANT=$(tr -d '[:space:]' < .xcode-version)
-          for d in /Applications/Xcode*.app; do
-            V=$(defaults read "$d/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "?")
-            echo "  $d → $V"
-          done
-          MATCHED=$(ls -d /Applications/Xcode_${WANT}*.app 2>/dev/null | head -1 || true)
-          if [ -n "$MATCHED" ]; then
-            sudo xcode-select -s "$MATCHED"
-            echo "Selected pinned Xcode: $MATCHED"
+          echo "Available Xcode apps:"
+          ls -d /Applications/Xcode*.app 2>/dev/null || echo "  (none)"
+          WANT=$(tr -d '[:space:]' < .xcode-version 2>/dev/null || echo "")
+          MATCH=$(ls -d /Applications/Xcode_${WANT}*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "${MATCH:-}" ]; then
+            sudo xcode-select -s "$MATCH"
+            echo "Selected pinned Xcode ($WANT): $MATCH"
           else
-            echo "Pinned Xcode ${WANT} not found — using runner default."
+            NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null \
+              | sed -E 's|.*/Xcode_([0-9]+(\.[0-9]+)*)\.app$|\1|' \
+              | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
+            if [ -n "${NEWEST:-}" ]; then
+              sudo xcode-select -s "/Applications/Xcode_${NEWEST}.app"
+              echo "Selected newest available Xcode: $NEWEST"
+            else
+              echo "No versioned Xcode found — using runner default."
+            fi
           fi
           xcodebuild -version
+
+      - name: Guard iOS SDK >= 26.5 (プロジェクトの最低要件)
+        run: |
+          SDKV=$(xcodebuild -sdk iphonesimulator -version 2>/dev/null | awk '/SDKVersion/{print $2; exit}')
+          echo "iOS SDK on runner: ${SDKV:-unknown}"
+          if [ -z "$SDKV" ]; then
+            echo "::error::Could not determine iOS SDK version."; exit 1
+          fi
+          LOWEST=$(printf '%s\n26.5\n' "$SDKV" | sort -t. -k1,1n -k2,2n -k3,3n | head -1)
+          if [ "$LOWEST" != "26.5" ]; then
+            echo "::error::iOS SDK ($SDKV) is older than the deployment target 26.5 this project requires. Switch runs-on to 'xcode-27'."
+            exit 1
+          fi
 
       - name: Install Go (build-rclone.sh に必要、>= 1.22)
         uses: actions/setup-go@v5
@@ -74,7 +99,7 @@ jobs:
           cache-dependency-path: scripts/rclone-bridge/go.sum
 
       - name: Build RcloneKit.xcframework (gomobile / rclone — 約20分)
-        run: ./scripts/build-rclone.sh "${{ inputs.rclone_tag || 'v1.74.3' }}"
+        run: bash scripts/build-rclone.sh "${{ inputs.rclone_tag || 'v1.74.3' }}"
 
       - name: Verify framework exists
         run: |
