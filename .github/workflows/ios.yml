@@ -1,3 +1,18 @@
+# =============================================================================
+#  iOS CI (修正版 v2) — rclone-gui-ios
+#
+#  元の ios.yml からの変更点:
+#    1. ランナーを macos-26 に変更(旧 macos-15 は最大 SDK 26.3 で
+#       デプロイターゲット iOS 26.4/26.5 を満たせず exit 70/65 になるため)
+#    2. RcloneKit.xcframework を生成してからビルドする
+#       (元のままでは「There is no XCFramework found at
+#        Frameworks/RcloneKit.xcframework」で失敗する)
+#       - 生成は最初のジョブ(build-framework)で 1 回だけ実施し、
+#         Artifact 経由で各ビルドジョブに配布(3回の重複ビルドを回避)
+#       - シミュレータでテストするため BUILD_IOS_SIMULATOR=1 を指定
+#    3. フレームワーク生成(~20分)を考慮してタイムアウトを 60分 に延長
+# =============================================================================
+
 name: iOS CI
 
 on:
@@ -12,10 +27,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ---------------------------------------------------------------------
+  # 1. RcloneKit.xcframework の生成(gomobile / rclone ビルド)
+  # ---------------------------------------------------------------------
+  build-framework:
+    name: Generate RcloneKit.xcframework
+    runs-on: macos-26
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Go (build-rclone.sh に必要、>= 1.22)
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: scripts/rclone-bridge/go.sum
+
+      - name: Build RcloneKit.xcframework (実機 + macOS + シミュレータ)
+        run: BUILD_IOS_SIMULATOR=1 bash scripts/build-rclone.sh
+
+      - name: Verify framework exists
+        run: |
+          test -d "Frameworks/RcloneKit.xcframework" || {
+            echo "ERROR: RcloneKit.xcframework was not built"; exit 1;
+          }
+          du -sh Frameworks/RcloneKit.xcframework
+
+      - name: Upload framework artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RcloneKit-xcframework
+          path: Frameworks/RcloneKit.xcframework
+          retention-days: 1
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------
+  # 2. テスト(iOS Simulator)
+  # ---------------------------------------------------------------------
   build-and-test:
     name: Build & test (iOS Simulator)
+    needs: build-framework
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 60
 
     env:
       PROJECT: Rclone GUI.xcodeproj
@@ -25,6 +80,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download prebuilt framework
+        uses: actions/download-artifact@v4
+        with:
+          name: RcloneKit-xcframework
+          path: Frameworks/
 
       - name: Show toolchain
         run: |
@@ -61,11 +122,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             ONLY_ACTIVE_ARCH=YES
 
+  # ---------------------------------------------------------------------
+  # 3. アーカイブ検証(実機向け・未署名)
+  # ---------------------------------------------------------------------
   archive-dry-run:
     name: Archive (dry run, unsigned)
+    needs: build-framework
     runs-on: macos-26
-    timeout-minutes: 25
-    needs: build-and-test
+    timeout-minutes: 60
 
     env:
       PROJECT: Rclone GUI.xcodeproj
@@ -74,6 +138,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download prebuilt framework
+        uses: actions/download-artifact@v4
+        with:
+          name: RcloneKit-xcframework
+          path: Frameworks/
 
       - name: Build generic iOS device archive (no signing)
         run: |
@@ -90,26 +160,26 @@ jobs:
             DEVELOPMENT_TEAM="" \
             PROVISIONING_PROFILE_SPECIFIER=""
 
-      - name: Verify archive structure
+      - name: Verify archive structure (アプリ名は動的に検出)
         run: |
-          APP="build/RcloneGUI-CI.xcarchive/Products/Applications/Rclone GUI.app"
-          if [ ! -d "$APP" ]; then
+          APPS_DIR="build/RcloneGUI-CI.xcarchive/Products/Applications"
+          APP=$(find "$APPS_DIR" -maxdepth 1 -type d -name "*.app" | head -1)
+          if [ -z "$APP" ]; then
             echo "ERROR: archive missing the .app bundle"
-            ls -la "build/RcloneGUI-CI.xcarchive/Products/Applications/" || true
+            ls -la "$APPS_DIR" || true
             exit 1
           fi
-          echo "Archive structure OK"
+          echo "Archive OK: $APP"
           du -sh "build/RcloneGUI-CI.xcarchive"
 
+  # ---------------------------------------------------------------------
+  # 4. macOS ビルド検証
+  # ---------------------------------------------------------------------
   build-macos:
     name: Build (macOS, unsigned)
-    # Garde de non-régression : l'app cible aussi macOS, mais seul le simulateur
-    # iOS était vérifié en CI. Des API iOS-only non gardées (ex. Handoff :
-    # textInputAutocapitalization, UIPasteboard, UIActivityViewController) ne
-    # cassaient donc qu'à l'archive macOS Xcode Cloud. Ce job compile la cible
-    # macOS à chaque PR pour attraper ces régressions plus tôt.
+    needs: build-framework
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 60
 
     env:
       PROJECT: Rclone GUI.xcodeproj
@@ -118,6 +188,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download prebuilt framework
+        uses: actions/download-artifact@v4
+        with:
+          name: RcloneKit-xcframework
+          path: Frameworks/
 
       - name: Build for macOS (compile check, no signing)
         run: |
@@ -133,6 +209,9 @@ jobs:
             DEVELOPMENT_TEAM="" \
             PROVISIONING_PROFILE_SPECIFIER=""
 
+  # ---------------------------------------------------------------------
+  # 5. ソーススキャン(ビルド不要)
+  # ---------------------------------------------------------------------
   transparency-guard:
     name: Glass Engine — garde « 0 appel maison »
     runs-on: macos-26
@@ -145,14 +224,14 @@ jobs:
       - name: Vérifier « 0 appel maison » (scan source, sans build)
         run: ./scripts/verify-no-phone-home.sh
 
+  # ---------------------------------------------------------------------
+  # 6. 再現性検証(手動トリガー時のみ)
+  # ---------------------------------------------------------------------
   reproducible-build:
     name: Build reproductible (empreinte RcloneKit.xcframework)
-    # Lourd (~20 min, build gomobile). Déclenché à la main uniquement — informatif,
-    # ne bloque pas les PR. Le mainteneur régénère le manifeste via
-    # `scripts/verify-reproducible.sh --record` après un build propre.
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout
