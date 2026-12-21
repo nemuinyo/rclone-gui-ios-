@@ -125,21 +125,23 @@ jobs:
 
       - name: Verify archive structure
         run: |
-          APP="build/RcloneGUI.xcarchive/Products/Applications/Rclone GUI.app"
-          if [ ! -d "$APP" ]; then
+          APPS_DIR="build/RcloneGUI.xcarchive/Products/Applications"
+          # アプリ名は設定によって変わる(RcloneGUI.app 等)ため動的に検出する
+          APP=$(find "$APPS_DIR" -maxdepth 1 -type d -name "*.app" | head -1)
+          if [ -z "$APP" ]; then
             echo "ERROR: archive missing the .app bundle"
-            ls -la "build/RcloneGUI.xcarchive/Products/Applications/" || true
+            ls -la "$APPS_DIR" || true
             exit 1
           fi
-          echo "Archive OK:"
+          echo "Found app bundle: $APP"
           du -sh "$APP"
           ls "$APP/PlugIns" 2>/dev/null || true
+          echo "APP_PATH=$APP" >> "$GITHUB_ENV"
 
       - name: Package unsigned IPA (Payload zip)
         run: |
-          APP="build/RcloneGUI.xcarchive/Products/Applications/Rclone GUI.app"
           mkdir -p build/Payload
-          cp -R "$APP" build/Payload/
+          cp -R "$APP_PATH" build/Payload/
           cd build
           zip -qry "RcloneGUI-unsigned.ipa" Payload
           ls -lh "RcloneGUI-unsigned.ipa"
