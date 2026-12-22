@@ -10,7 +10,7 @@
 #    2. [Actions] タブ → 「Build Unsigned IPA」 → [Run workflow]
 #       ※ push では自動実行されません(手動トリガー専用)
 #    3. 完了後(約30〜45分)、実行ページ下部の Artifacts から
-#       「RcloneGUI-unsigned-ipa」をダウンロード(ZIP内に .ipa があります)
+#       「TsubameCloud-unsigned-ipa」をダウンロード(ZIP内に .ipa があります)
 #
 #  【ランナーについて】
 #    リポジトリの .xcode-version は 27.0 のため、Xcode 27.0 が確実に入っている
@@ -119,7 +119,7 @@ jobs:
             -scheme "$SCHEME" \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath build/RcloneGUI.xcarchive \
+            -archivePath build/TsubameCloud.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -128,8 +128,8 @@ jobs:
 
       - name: Verify archive structure
         run: |
-          APPS_DIR="build/RcloneGUI.xcarchive/Products/Applications"
-          # アプリ名は設定によって変わる(RcloneGUI.app 等)ため動的に検出する
+          APPS_DIR="build/TsubameCloud.xcarchive/Products/Applications"
+          # アプリ名は設定によって変わる(TsubameCloud.app 等)ため動的に検出する
           APP=$(find "$APPS_DIR" -maxdepth 1 -type d -name "*.app" | head -1)
           if [ -z "$APP" ]; then
             echo "ERROR: archive missing the .app bundle"
@@ -146,13 +146,13 @@ jobs:
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/
           cd build
-          zip -qry "RcloneGUI-unsigned.ipa" Payload
-          ls -lh "RcloneGUI-unsigned.ipa"
+          zip -qry "TsubameCloud-unsigned.ipa" Payload
+          ls -lh "TsubameCloud-unsigned.ipa"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RcloneGUI-unsigned-ipa
-          path: build/RcloneGUI-unsigned.ipa
+          name: TsubameCloud-unsigned-ipa
+          path: build/TsubameCloud-unsigned.ipa
           retention-days: 30
           if-no-files-found: error
