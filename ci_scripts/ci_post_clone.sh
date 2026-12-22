@@ -10,7 +10,7 @@ set -e
 # repo root relative to this script (ci_scripts/..) when run outside Xcode Cloud.
 cd "${CI_PRIMARY_REPOSITORY_PATH:-$(cd "$(dirname "$0")/.." && pwd)}"
 
-# Go (>= 1.22) is required by gomobile. Homebrew is available on Xcode Cloud.
+# Go (>= 1.25) is required by gomobile. Homebrew is available on Xcode Cloud.
 if ! command -v go >/dev/null 2>&1; then
   echo "Installing Go via Homebrew..."
   brew install go

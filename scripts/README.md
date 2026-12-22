@@ -14,7 +14,7 @@ chmod +x scripts/build-rclone.sh
 
 ### What it does
 
-1. Verifies `go` ≥ 1.22 and Xcode CLT are installed
+1. Verifies `go` ≥ 1.25 and Xcode CLT are installed
 2. Auto-installs `gomobile` if missing (`go install golang.org/x/mobile/cmd/gomobile@latest`)
 3. Runs `gomobile init` (idempotent — downloads iOS support code on first run)
 4. Clones `rclone/rclone` at the requested tag into `.build/rclone`

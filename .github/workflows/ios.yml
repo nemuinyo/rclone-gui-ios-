@@ -39,7 +39,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Go (build-rclone.sh に必要、>= 1.22)
+      - name: Install Go (build-rclone.sh に必要、>= 1.25)
         uses: actions/setup-go@v5
         with:
           go-version: "1.26"

@@ -92,7 +92,7 @@ SWIFT_STRING_REPLACEMENTS = [
     (f"{UP_SITE}/transparency.html", BRAND["transparencyURL"]),
     (f"{UP_SITE}/#roadmap", BRAND["issuesURL"]),
     (UP_SITE, REPO),
-    (UP_HOST, "github.com/nemuinyo/rclone-gui-ios-"),
+    (UP_HOST, REPO.removeprefix("https://").removeprefix("http://")),
     (UP_PRIVACY, BRAND["privacyURL"]),
     (UP_REPO, REPO),
     (UP_EMAIL, ""),
@@ -330,7 +330,7 @@ def main() -> int:
             seen.add(rel)
             changed += int(process_file(rel, check_only))
     print(f"{'Would change' if check_only else 'Changed'} {changed} file(s).")
-    return 0
+    return 1 if check_only and changed else 0
 
 
 if __name__ == "__main__":

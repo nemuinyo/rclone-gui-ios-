@@ -23,7 +23,7 @@ Merci d’ouvrir les rapports de bugs et propositions via les
 
 ## Building
 
-1. Xcode 26+ (or the pinned Xcode in `.xcode-version`), Go 1.22+.
+1. Xcode 26+ (or the pinned Xcode in `.xcode-version`), Go 1.25+ (CI uses Go 1.26).
 2. Build the librclone xcframework once:
 
    ```bash

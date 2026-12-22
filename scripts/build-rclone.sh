@@ -11,7 +11,7 @@
 #         Conservative alternative: v1.73.5 (last 1.73 patch).
 #
 # Requirements:
-#   - Go 1.22+      (brew install go)
+#   - Go 1.25+      (brew install go)
 #   - Xcode CLT     (xcode-select --install)
 #   - gomobile      (auto-installed if missing)
 #
@@ -66,7 +66,7 @@ echo ""
 
 command -v go >/dev/null 2>&1 || {
     echo "ERROR: 'go' not found."
-    echo "Install with: brew install go    # need ≥ 1.22"
+    echo "Install with: brew install go    # need ≥ 1.25"
     exit 1
 }
 GO_VERSION=$(go version | awk '{print $3}' | sed 's/go//')

@@ -1,8 +1,8 @@
 # =============================================================================
-#  Build Unsigned IPA — rclone-gui-ios  (v3: xcode-27 ランナー版)
+#  Build Unsigned IPA — Tsubame Cloud (xcode-27 ランナー版)
 #
 #  このワークフローは GitHub Actions の macOS ランナー上で
-#  「Rclone GUI」アプリをビルドし、未署名の .ipa ファイルを
+#  Tsubame Cloud（内部スキーム名: Rclone GUI）をビルドし、未署名の .ipa ファイルを
 #  Artifact としてアップロードします。
 #
 #  使い方:
@@ -26,7 +26,7 @@
 #    - Apple Developer Program(有料)の場合: 自分の証明書で codesign、
 #      またはリポジトリ同梱の scripts/release-archive.sh --export adhoc を利用
 #
-#  ⚠ アプリのデプロイターゲットは iOS 26.4 以上です。
+#  ⚠ アプリのデプロイターゲットは iOS 26.4 / 26.5 です（最低 SDK 26.5 が必要）。
 #     それより古い iOS の端末にはインストールできません。
 # =============================================================================
 
@@ -95,7 +95,7 @@ jobs:
             exit 1
           fi
 
-      - name: Install Go (build-rclone.sh に必要、>= 1.22)
+      - name: Install Go (build-rclone.sh に必要、>= 1.25)
         uses: actions/setup-go@v5
         with:
           go-version: "1.26"

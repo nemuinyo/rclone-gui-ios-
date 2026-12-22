@@ -104,8 +104,9 @@ git diff --stat upstream/main...HEAD           # 自分の独自変更概要
   - **ブランド・識別子・商標（`fork/brand.json` / `scripts/fork/apply-brand.py`）**
     上流名 `Rclone GUI`・上流 Bundle ID `com.rougetet.*`・上流ドメイン/メールを
     取り込まない。マージ後に `apply-brand.py` を実行し、`--check` が 0 件であることを確認。
-    上流の `docs/` マーケティングサイト、`web/`、`linkedin-*.md` は
+    上流の `docs/` マーケティングサイト、`web/`、`scripts/build-site.mjs`、`linkedin-*.md` は
     `apply-site.py` がフォーク独自 docs に置き換え・削除する。
+    マージ時にこれらが modify/delete 衝突した場合は `git rm` で削除を維持する。
   - **App Store メタデータ（`fork/metadata.json` / `scripts/fork/apply-metadata.py`）**
     `fastlane/metadata/` は上流の有料マーケティング文・上流の個人メール/電話番号・
     上流ブランドを含むため、必ず `apply-metadata.py` でフォーク独自内容に上書きする。
@@ -127,8 +128,9 @@ git diff --stat upstream/main...HEAD           # 自分の独自変更概要
   python3 scripts/fork/apply-site.py
   python3 scripts/fork/generate-appicon.py
   ```
-  `scripts/fork/sync-upstream.sh` はクリーンな作業ツリーでこれらを一括実行する
+  `scripts/fork/sync-upstream.sh` はクリーンな作業ツリーで fetch → merge → 再適用 → 検証（各 `--check`・rclone ピン 3 箇所・JSON 妥当性・LF 改行）を一括実行する
   （dirty ツリー・`main` 以外では停止、コンフリクト時は勝手に中断/解決せず停止）。
+  コンフリクト解決・コミット後は `scripts/fork/sync-upstream.sh --reapply-only` で再適用と検証だけ実行できる。
 - どうしても判断できない場合は `git merge --abort`（または `git rebase --abort`）で
   元に戻し、衝突ファイルと理由をユーザーに報告する。
 
@@ -162,7 +164,7 @@ python3 scripts/fork/apply-site.py --check
 ## 独自変更の一覧（2026-12 時点の目安）
 
 - `fork/brand.json`: フォーク名・Bundle/App Group/StoreKit ID・URL・上流トークン定義
-- `fork/ja_overrides.json` / `fork/extra_strings.json`: 日本語訳とフォーク専用文字列
+- `fork/ja_overrides.json` / `fork/extra_strings.json`: 日本語訳（366 件）とフォーク専用文字列（3 件）
 - `fork/metadata.json`: App Store メタデータ（全ロケール、フォーク独自文面）
 - `fork/docs/`: フォーク独自の公開ページ（`docs/` に同期）
 - `scripts/fork/apply-brand.py`: ブランド・ID・上流メール/URL・孤立キーの置換/削除
@@ -170,15 +172,15 @@ python3 scripts/fork/apply-site.py --check
 - `scripts/fork/apply-metadata.py`: `fastlane/metadata/` の上書きと不要 .txt 削除
 - `scripts/fork/apply-site.py`: `docs/` のフォーク化、上流 `web/`・`linkedin-*.md` 削除
 - `scripts/fork/generate-appicon.py`: フォーク独自アイコン（AppIcon 3 種 + mac サイズ + docs/icon.png）
-- `scripts/fork/sync-upstream.sh`: fetch → merge → 再適用の補助スクリプト
+- `scripts/fork/sync-upstream.sh`: fetch → merge → 再適用 → 検証の補助スクリプト（`--reapply-only` 対応）
+- `UPDATE_PROMPT.md`: フォーク元更新時に AI へそのまま送る依頼プロンプト
 - `Rclone GUI/Core/ForkConfig.swift` / `RcloneFileProvider/ForkConfig.swift`: `freeUnlocked = true`、フォーク名・URL
 - `Rclone GUI/Views/Settings/ContactSupportView.swift`: 上流個人メールを GitHub Issues に置換
 - `Rclone GUITests/ForkConfigTests.swift`: フォーク設定の単体テスト
 - `.github/workflows/build-ipa.yml`（新規：未署名 IPA ビルド）
 - `.github/workflows/ios.yml`（修正：ランナー・ビルド調整）
 - `README.md` / `NOTICE.md` / `CONTRIBUTING.md` / `TRANSPARENCY.md` / `TRADEMARKS.md`: フォーク帰属・商標・方針
-- **注意**: 上流が変更した `fastlane/Fastfile` 等の内部スキーム名 `Rclone GUI` や
-  上流コードのコメントは意図的に残す。`ForkConfig` による上流 Swift の変更箇所は
+- **注意**: 上流が変更した `fastlane/Fastfile` 等の内部スキーム名 `Rclone GUI`、`LibrcloneEngine.swift` の内部キュー名 `com.rougetet.rclone.cgo`、および上流コードのコメントは互換性と最小差分のため意図的に残す。`ForkConfig` による上流 Swift の変更箇所は
   最小限（ゲート bypass・表示切替・サポート画面）に留める。
 
 ## よく使うコマンド早見表
@@ -189,8 +191,9 @@ git log --oneline main..upstream/main   # 本家に追加されたコミット
 git merge --no-edit upstream/main       # 本家を取り込む（推奨）
 git rebase upstream/main                # 履歴を一直線に載せ替える（要確認）
 git merge --abort                       # コンフリクト時に元へ戻す
-scripts/fork/sync-upstream.sh           # fetch + merge + フォーク変更の再適用
-python3 scripts/fork/apply-brand.py --check    # 再適用漏れの確認
+scripts/fork/sync-upstream.sh                  # fetch + merge + 再適用 + 自動検証
+scripts/fork/sync-upstream.sh --reapply-only   # 手動マージ後の再適用 + 自動検証
+python3 scripts/fork/apply-brand.py --check    # 再適用漏れの確認（差分ありで exit 1）
 python3 scripts/fork/apply-locales.py --check
 python3 scripts/fork/apply-metadata.py --check
 python3 scripts/fork/apply-site.py --check
