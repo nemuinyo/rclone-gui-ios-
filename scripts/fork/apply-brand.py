@@ -47,6 +47,7 @@ ID_REPLACEMENTS = [
 # Files where plain textual identifier/brand replacement is safe.
 PLAIN_ID_FILES = [
     "Rclone GUI.xcodeproj/project.pbxproj",
+    "Rclone GUI.xcodeproj/xcshareddata/xcschemes/Rclone GUI.xcscheme",
     "Rclone GUI/Info.plist",
     "Rclone GUI/Rclone GUI.entitlements",
     "Rclone GUI/Rclone GUI-macOS.entitlements",
@@ -110,9 +111,10 @@ SOURCE_GLOBS = [
     "RclonePhotoSyncActivity/**/*.swift",
 ]
 
-# Do not rewrite these generated files' historical comments/identifiers.
+# Do not rewrite these files' intentional upstream references/identifiers.
 SWIFT_SKIP = {
     "Rclone GUI/Core/GlassEngine.swift",  # denylist host is tested explicitly
+    "Rclone GUI/Core/ForkConfig.swift",   # retains upstream attribution URL
 }
 
 
@@ -187,8 +189,25 @@ def replace_plain(rel: str, text: str) -> str:
         for orphan in ORPHAN_LOCALE_KEYS:
             text = remove_top_level_string_key(text, orphan)
     if rel == "Rclone GUI.xcodeproj/project.pbxproj":
-        # Keep target/product/scheme names (`Rclone GUI` / `RcloneGUI`) stable
-        # for Xcode; only update user-visible bundle display metadata.
+        # Keep target/scheme (`Rclone GUI`) and Swift module (`Rclone_GUI`)
+        # names stable for Xcode/tests; update display metadata and built product
+        # names (`.app` / executable / `TEST_HOST`).
+        text = text.replace(
+            f"/* {UP_DISPLAY_COMPACT}.app */",
+            f"/* {DISPLAY_COMPACT}.app */",
+        )
+        text = text.replace(
+            f"path = {UP_DISPLAY_COMPACT}.app;",
+            f"path = {DISPLAY_COMPACT}.app;",
+        )
+        text = text.replace(
+            f"PRODUCT_NAME = {UP_DISPLAY_COMPACT};",
+            f"PRODUCT_NAME = {DISPLAY_COMPACT};",
+        )
+        text = text.replace(
+            f"/{UP_DISPLAY_COMPACT}.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/{UP_DISPLAY_COMPACT}\"",
+            f"/{DISPLAY_COMPACT}.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/{DISPLAY_COMPACT}\"",
+        )
         text = text.replace(
             'INFOPLIST_KEY_CFBundleDisplayName = "Rclone GUI";',
             f'INFOPLIST_KEY_CFBundleDisplayName = "{DISPLAY}";',
@@ -209,6 +228,11 @@ def replace_plain(rel: str, text: str) -> str:
             'INFOPLIST_KEY_CFBundleName = "Rclone GUI";',
             f'INFOPLIST_KEY_CFBundleName = "{DISPLAY}";',
         )
+    if rel in (
+        "Rclone GUI.xcodeproj/xcshareddata/xcschemes/Rclone GUI.xcscheme",
+        "scripts/screenshots/capture.sh",
+    ):
+        text = text.replace(f"{UP_DISPLAY_COMPACT}.app", f"{DISPLAY_COMPACT}.app")
     if rel == "fastlane/Appfile":
         text = text.replace(
             'apple_id(ENV["APPLE_ID"] || "")',

@@ -51,7 +51,7 @@ xcodebuild -project "Rclone GUI.xcodeproj" -scheme "Rclone GUI" \
   -configuration Debug -sdk iphonesimulator -derivedDataPath build/dd build
 
 # 2. Capture + frame + deploy into fastlane/screenshots/
-APP_PATH="build/dd/Build/Products/Debug-iphonesimulator/RcloneGUI.app" \
+APP_PATH="build/dd/Build/Products/Debug-iphonesimulator/TsubameCloud.app" \
   ./scripts/screenshots/capture.sh
 
 # 3. Upload (needs an App Store Connect API key, see fastlane/Fastfile)
