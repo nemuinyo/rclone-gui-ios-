@@ -10,5 +10,17 @@
   "Ouvrir une issue GitHub": {
     "en": "Open a GitHub issue",
     "ja": "GitHubでissueを開く"
+  },
+  "Licence MPL-2.0": {
+    "en": "MPL-2.0 License",
+    "ja": "MPL-2.0 ライセンス"
+  },
+  "Dépôt amont (VitalysRDT/rclone-gui-ios)": {
+    "en": "Upstream repository (VitalysRDT/rclone-gui-ios)",
+    "ja": "上流リポジトリ（VitalysRDT/rclone-gui-ios）"
+  },
+  "Fork non officiel de VitalysRDT/rclone-gui-ios (code d’origine © Vitalys Rougetet—De Troyane et contributeurs ; modifications du fork © 2026 nemuinyo), sous licence MPL-2.0. Non affilié à l’auteur d’origine ni au projet rclone (« rclone » est une marque de Nick Craig-Wood). Le code source et la licence sont disponibles via les liens ci-dessus.": {
+    "en": "Unofficial fork of VitalysRDT/rclone-gui-ios (original code © Vitalys Rougetet—De Troyane and contributors; fork modifications © 2026 nemuinyo), licensed under MPL-2.0. Not affiliated with or endorsed by the original author or the rclone project (“rclone” is a trademark of Nick Craig-Wood). Source code and license text are available via the links above.",
+    "ja": "VitalysRDT/rclone-gui-ios の非公式フォーク（元コード © Vitalys Rougetet—De Troyane および貢献者、フォーク変更 © 2026 nemuinyo）で、MPL-2.0 ライセンスの下で公開されています。原作者および rclone プロジェクトとは提携・承認の関係にありません（「rclone」は Nick Craig-Wood の商標です）。ソースコードとライセンス本文は上のリンクから入手できます。"
   }
 }

@@ -21,5 +21,7 @@ struct ForkConfigTests {
         #expect(ForkConfig.appName == "Tsubame Cloud")
         #expect(ForkConfig.repositoryURL.absoluteString == "https://github.com/nemuinyo/rclone-gui-ios-")
         #expect(ForkConfig.issuesURL.absoluteString == "https://github.com/nemuinyo/rclone-gui-ios-/issues")
+        #expect(ForkConfig.licenseURL.path.hasSuffix("/blob/main/LICENSE"))
+        #expect(ForkConfig.upstreamRepositoryURL.absoluteString == "https://github.com/VitalysRDT/rclone-gui-ios")
     }
 }

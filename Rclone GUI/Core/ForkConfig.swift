@@ -21,4 +21,13 @@ public nonisolated enum ForkConfig {
 
     /// Public issue tracker used for fork bug reports and feature requests.
     public static let issuesURL = repositoryURL.appendingPathComponent("issues")
+
+    /// MPL-2.0 license text published with the fork source code.
+    public static let licenseURL = repositoryURL
+        .appendingPathComponent("blob")
+        .appendingPathComponent("main")
+        .appendingPathComponent("LICENSE")
+
+    /// Upstream repository URL, retained solely for MPL-2.0 / fork attribution.
+    public static let upstreamRepositoryURL = URL(string: "https://github.com/VitalysRDT/rclone-gui-ios")!
 }

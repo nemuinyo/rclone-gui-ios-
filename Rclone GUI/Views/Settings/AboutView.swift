@@ -43,6 +43,12 @@ struct AboutView: View {
                 Link(destination: URL(string: "https://code.videolan.org/videolan/VLCKit")!) {
                     Label("Code source VLCKit (libVLC)", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
+                Link(destination: ForkConfig.licenseURL) {
+                    Label("Licence MPL-2.0", systemImage: "doc.text")
+                }
+                Link(destination: ForkConfig.upstreamRepositoryURL) {
+                    Label("Dépôt amont (VitalysRDT/rclone-gui-ios)", systemImage: "arrow.triangle.branch")
+                }
             }
 
             Section("Crédits") {
@@ -50,6 +56,9 @@ struct AboutView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Text("Lecture multi-format propulsée par VLCKit / libVLC (VideoLAN), sous licence LGPL v2.1. Le code source de VLCKit est disponible via le lien ci-dessus.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text("Fork non officiel de VitalysRDT/rclone-gui-ios (code d’origine © Vitalys Rougetet—De Troyane et contributeurs ; modifications du fork © 2026 nemuinyo), sous licence MPL-2.0. Non affilié à l’auteur d’origine ni au projet rclone (« rclone » est une marque de Nick Craig-Wood). Le code source et la licence sont disponibles via les liens ci-dessus.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
