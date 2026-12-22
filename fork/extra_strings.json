@@ -1,0 +1,14 @@
+{
+  "Bug, idée ou question — via GitHub": {
+    "en": "Bug, idea or question — via GitHub",
+    "ja": "不具合・アイデア・ご質問はGitHubへ"
+  },
+  "Les rapports de bugs et demandes passent par les issues GitHub du dépôt (fork non officiel).": {
+    "en": "Bug reports and feature requests are handled in this repository's GitHub issues (unofficial fork).",
+    "ja": "不具合報告やご要望は、このリポジトリのGitHub Issuesで受け付けています（非公式フォーク）。"
+  },
+  "Ouvrir une issue GitHub": {
+    "en": "Open a GitHub issue",
+    "ja": "GitHubでissueを開く"
+  }
+}

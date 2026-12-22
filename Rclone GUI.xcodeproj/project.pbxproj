@@ -611,7 +611,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "RcloneFileProvider/RcloneFileProvider-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -619,7 +619,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RcloneFileProvider/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RcloneFileProvider;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -637,7 +637,7 @@
 					"$(inherited)",
 					"-lresolv",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.fileprovider";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.fileprovider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -659,7 +659,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "RcloneFileProvider/RcloneFileProvider-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -667,7 +667,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RcloneFileProvider/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RcloneFileProvider;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -685,7 +685,7 @@
 					"$(inherited)",
 					"-lresolv",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.fileprovider";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.fileprovider";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -706,10 +706,10 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RcloneFileProviderUI/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RcloneFileProviderUI;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -718,7 +718,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.fileproviderui";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.fileproviderui";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -736,10 +736,10 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RcloneFileProviderUI/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RcloneFileProviderUI;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -748,7 +748,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.fileproviderui";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.fileproviderui";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -772,7 +772,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -797,8 +797,8 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Rclone GUI/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Rclone GUI";
-				INFOPLIST_KEY_CFBundleName = "Rclone GUI";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
+				INFOPLIST_KEY_CFBundleName = "Tsubame Cloud";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -819,7 +819,7 @@
 					"$(inherited)",
 					"-lresolv",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud";
 				PRODUCT_MODULE_NAME = Rclone_GUI;
 				PRODUCT_NAME = RcloneGUI;
 				REGISTER_APP_GROUPS = YES;
@@ -847,7 +847,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -872,8 +872,8 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Rclone GUI/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Rclone GUI";
-				INFOPLIST_KEY_CFBundleName = "Rclone GUI";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
+				INFOPLIST_KEY_CFBundleName = "Tsubame Cloud";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -894,7 +894,7 @@
 					"$(inherited)",
 					"-lresolv",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud";
 				PRODUCT_MODULE_NAME = Rclone_GUI;
 				PRODUCT_NAME = RcloneGUI;
 				REGISTER_APP_GROUPS = YES;
@@ -949,7 +949,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1014,7 +1014,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1041,13 +1041,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -1069,13 +1069,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -1096,13 +1096,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.uitests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -1123,13 +1123,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.uitests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -1151,10 +1151,10 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RclonePhotoSyncActivity/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RclonePhotoSyncActivity;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1163,7 +1163,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.RclonePhotoSyncActivity";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.RclonePhotoSyncActivity";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1183,10 +1183,10 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 9;
-				DEVELOPMENT_TEAM = B897YNXQ77;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RclonePhotoSyncActivity/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RclonePhotoSyncActivity;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tsubame Cloud";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1195,7 +1195,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rougetet.rclone-gui.RclonePhotoSyncActivity";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nemuinyo.tsubame-cloud.RclonePhotoSyncActivity";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

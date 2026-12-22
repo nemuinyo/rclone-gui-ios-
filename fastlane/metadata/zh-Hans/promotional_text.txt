@@ -1,1 +1,1 @@
-支持七牛云 Kodo、阿里云 OSS、腾讯云 COS、华为云 OBS、UCloud US3 及其他兼容 S3 的对象存储。直接复制原始 URL、Markdown 或 HTML 格式，为每个远程存储配置自定义 CDN 域名，并在 iOS“文件”App 中管理加密文件。
+Tsubame Cloud 是 rclone iOS/macOS 客户端的免费全功能解锁分支，包含「文件」App 集成、加密配置、PhotoSync 和流媒体功能。无订阅、无追踪、无后端服务器。

@@ -1,14 +1,15 @@
-Rclone GUI is an iOS client for the open-source rclone project (https://rclone.org). It manages personal cloud storage accounts that the user configures themselves. The app has no backend server, no third-party SDK, no analytics, and no account system.
+Tsubame Cloud is an independent, free, unlocked fork of the open-source rclone-gui-ios client for rclone (https://rclone.org). Users configure their own cloud storage remotes. The app has no backend server, no third-party SDK, no analytics, no account system and no active in-app purchases or subscription paywall.
 
 HOW TO TEST
 1. Launch the app.
-2. Go to the "Connexions" / "Remotes" tab and tap "+" to start the wizard.
-3. Pick "S3" (or any backend you have credentials for). Enter the credentials supplied below.
-4. Browse files via the "Fichiers" / "Files" tab. Tap any file to preview / stream.
-5. From the iOS Files app, the same remotes appear under "Rclone GUI" — open a file directly from there.
+2. Open the "Connexions" / "Remotes" tab and tap "+" to start the wizard.
+3. Pick a backend you have credentials for (for example S3 or WebDAV) and enter them.
+4. Browse files in the "Fichiers" / "Files" tab; tap a file to preview or stream it.
+5. In the iOS Files app, the same remotes appear under "Tsubame Cloud" — files can be opened directly from there.
 
 NOTES FOR APP REVIEW
-- Guideline 2.5.4 (background audio): This build does NOT declare the "audio" UIBackgroundMode. The app's UIBackgroundModes contains only "remote-notification", "fetch" and "processing" — there is no "audio" entry. The app does not require persistent background audio; the previous build that included "audio" has been corrected in this build. Please verify the Info.plist UIBackgroundModes key.
-- The localhost HTTP server (127.0.0.1) declared in NSLocalNetworkUsageDescription is used solely to feed AVPlayer with decrypted bytes from rclone crypt streams. No traffic leaves the device.
-- The app uses only open-source standard cryptography (rclone crypt = NaCl secretbox / XSalsa20-Poly1305, AES-256-GCM in TLS). ITSAppUsesNonExemptEncryption is therefore set to false under the standard-encryption exemption.
-- No content is hosted by the developer; the app browses cloud accounts that the user owns.
+- All features are free and unlocked; there is no paywall or subscription gate. StoreKit configuration is retained in the project only for build compatibility and is not presented to users.
+- The localhost HTTP server (127.0.0.1) declared in NSLocalNetworkUsageDescription only feeds the media player decrypted bytes from rclone crypt streams. No traffic leaves the device through it.
+- The app uses standard open-source cryptography (rclone crypt = NaCl secretbox / XSalsa20-Poly1305, plus AES-256-GCM in TLS). ITSAppUsesNonExemptEncryption is set to false under the standard-encryption exemption.
+- No content is hosted by the developer; the app browses cloud accounts owned by the user.
+- Tsubame Cloud is an unofficial fork and is not affiliated with or endorsed by the rclone project or the original Rclone GUI author.

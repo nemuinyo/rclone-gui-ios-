@@ -22,7 +22,7 @@
 import os
 
 enum PhotoSyncLog {
-    static let subsystem = "com.rougetet.rclone-gui"
+    static let subsystem = "com.nemuinyo.tsubame-cloud"
 
     static let pipeline = Logger(subsystem: subsystem, category: "photos.pipeline")
     static let export   = Logger(subsystem: subsystem, category: "photos.export")

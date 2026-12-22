@@ -1,12 +1,12 @@
 #!/bin/bash
 # release-archive.sh
 #
-# Builds a release archive of Rclone GUI ready for export to App Store Connect
-# or Ad Hoc distribution. Requires:
+# Builds a release archive of Tsubame Cloud (fork of Rclone GUI) ready for
+# export to App Store Connect or Ad Hoc distribution. Requires:
 #   - Apple Developer Program membership (paid)
-#   - App ID `com.rougetet.Rclone-GUI` configured on Apple Developer Portal
+#   - App ID `com.nemuinyo.tsubame-cloud` configured on Apple Developer Portal
 #     with capabilities: App Groups, Keychain Sharing, iCloud (CloudKit), Push
-#   - App Group `group.com.rougetet.rclone-gui` declared
+#   - App Group `group.com.nemuinyo.tsubame-cloud` declared
 #   - Valid distribution provisioning profile (auto-managed by Xcode)
 #
 # Usage:
@@ -14,7 +14,7 @@
 #   scripts/release-archive.sh --export appstore  # archive + IPA for TestFlight
 #   scripts/release-archive.sh --export adhoc     # archive + IPA for ad-hoc
 #
-# Output: build/RcloneGUI-release.xcarchive (+ build/export/ if --export)
+# Output: build/TsubameCloud-release.xcarchive (+ build/export/ if --export)
 
 set -euo pipefail
 
@@ -23,7 +23,7 @@ cd "$ROOT"
 
 PROJECT="Rclone GUI.xcodeproj"
 SCHEME="Rclone GUI"
-ARCHIVE_PATH="build/RcloneGUI-release.xcarchive"
+ARCHIVE_PATH="build/TsubameCloud-release.xcarchive"
 EXPORT_DIR="build/export"
 
 EXPORT_MODE=""

@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Rclone GUI</string>
+	<string>Tsubame Cloud</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionFileProviderDocumentGroup</key>
-		<string>group.com.rougetet.rclone-gui</string>
+		<string>group.com.nemuinyo.tsubame-cloud</string>
 		<key>NSExtensionFileProviderSupportsEnumeration</key>
 		<true/>
 		<key>NSExtensionPointIdentifier</key>
@@ -20,6 +20,6 @@
 	<key>NSDownloadsUbiquitousContents</key>
 	<true/>
 	<key>RcloneKeychainAccessGroup</key>
-	<string>$(DEVELOPMENT_TEAM).com.rougetet.rclone-gui</string>
+	<string>$(DEVELOPMENT_TEAM).com.nemuinyo.tsubame-cloud</string>
 </dict>
 </plist>

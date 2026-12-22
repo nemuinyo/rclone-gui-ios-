@@ -17,7 +17,7 @@ import Foundation
 extension Notification.Name {
     /// Posté par OpenRemoteIntent ; observé par MainTabView pour naviguer
     /// directement vers le dossier racine du remote demandé.
-    static let rgOpenRemote = Notification.Name("com.rougetet.rclone-gui.openRemote")
+    static let rgOpenRemote = Notification.Name("com.nemuinyo.tsubame-cloud.openRemote")
 }
 
 @available(iOS 17.0, *)
@@ -95,7 +95,7 @@ public struct ListRemotesIntent: AppIntent {
 public struct OpenRemoteIntent: AppIntent {
     public static let title: LocalizedStringResource = "Ouvrir un remote"
     public static let description = IntentDescription(
-        "Ouvre un remote rclone dans Rclone GUI."
+        "Ouvre un remote rclone dans Tsubame Cloud."
     )
     public static let openAppWhenRun: Bool = true
 

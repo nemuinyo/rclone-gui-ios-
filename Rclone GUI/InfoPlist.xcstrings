@@ -8,79 +8,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI"
+            "value" : "Tsubame Cloud"
           }
         }
       }
@@ -92,79 +92,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "RcloneGUI"
+            "value" : "TsubameCloud"
           }
         }
       }
@@ -173,10 +173,22 @@
       "comment" : "Privacy - Camera Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to scan a Handoff QR code. No image is captured or stored — the video stream is analyzed locally and discarded immediately."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Pour scanner un QR code lors d'un Handoff P2P. Aucune image n'est capturée ni stockée — le flux vidéo est analysé en local et jeté immédiatement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HandoffのQRコードをスキャンするためにカメラを使用します。画像は撮影・保存されず、映像はローカルで解析後すぐ破棄されます。"
           }
         }
       }
@@ -270,79 +282,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI verwendet einen internen Localhost-Server, um deine Dateien (Audio/Video), einschließlich verschlüsselter Dateien, zu streamen. Über diesen Kanal verlässt kein Datenverkehr dein Gerät."
+            "value" : "Tsubame Cloud verwendet einen internen Localhost-Server, um deine Dateien (Audio/Video), einschließlich verschlüsselter Dateien, zu streamen. Über diesen Kanal verlässt kein Datenverkehr dein Gerät."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rclone GUI uses an internal localhost server to stream your files (audio/video), including encrypted files. No traffic leaves your device through this channel."
+            "value" : "Tsubame Cloud uses an internal localhost server to stream your files (audio/video), including encrypted files. No traffic leaves your device through this channel."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI usa un servidor localhost interno para transmitir tus archivos de audio y vídeo, incluidos archivos cifrados. Ningún tráfico sale de tu dispositivo por este canal."
+            "value" : "Tsubame Cloud usa un servidor localhost interno para transmitir tus archivos de audio y vídeo, incluidos archivos cifrados. Ningún tráfico sale de tu dispositivo por este canal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rclone GUI utilise un serveur localhost interne pour streamer vos fichiers (audio/vidéo), y compris les fichiers chiffrés. Aucun trafic ne quitte votre appareil par cette voie."
+            "value" : "Tsubame Cloud utilise un serveur localhost interne pour streamer vos fichiers (audio/vidéo), y compris les fichiers chiffrés. Aucun trafic ne quitte votre appareil par cette voie."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI usa un server localhost interno per riprodurre in streaming i tuoi file audio/video, inclusi quelli cifrati. Nessun traffico lascia il dispositivo tramite questo canale."
+            "value" : "Tsubame Cloud usa un server localhost interno per riprodurre in streaming i tuoi file audio/video, inclusi quelli cifrati. Nessun traffico lascia il dispositivo tramite questo canale."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI は内部 localhost サーバーを使用して、暗号化ファイルを含む音声/動画ファイルをストリーミングします。この経路でデバイス外へ通信が出ることはありません。"
+            "value" : "Tsubame Cloud は内部 localhost サーバーを使用して、暗号化ファイルを含む音声/動画ファイルをストリーミングします。この経路でデバイス外へ通信が出ることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI는 내부 localhost 서버를 사용해 암호화된 파일을 포함한 오디오/비디오 파일을 스트리밍합니다. 이 채널을 통해 기기 밖으로 나가는 트래픽은 없습니다."
+            "value" : "Tsubame Cloud는 내부 localhost 서버를 사용해 암호화된 파일을 포함한 오디오/비디오 파일을 스트리밍합니다. 이 채널을 통해 기기 밖으로 나가는 트래픽은 없습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI gebruikt een interne localhost-server om je audio- en videobestanden te streamen, inclusief versleutelde bestanden. Via dit kanaal verlaat geen verkeer je apparaat."
+            "value" : "Tsubame Cloud gebruikt een interne localhost-server om je audio- en videobestanden te streamen, inclusief versleutelde bestanden. Via dit kanaal verlaat geen verkeer je apparaat."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI używa wewnętrznego serwera localhost do strumieniowania plików audio i wideo, także zaszyfrowanych. Ten kanał nie wysyła żadnego ruchu poza urządzenie."
+            "value" : "Tsubame Cloud używa wewnętrznego serwera localhost do strumieniowania plików audio i wideo, także zaszyfrowanych. Ten kanał nie wysyła żadnego ruchu poza urządzenie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Rclone GUI usa um servidor localhost interno para transmitir seus arquivos de áudio e vídeo, incluindo arquivos criptografados. Nenhum tráfego sai do dispositivo por esse canal."
+            "value" : "O Tsubame Cloud usa um servidor localhost interno para transmitir seus arquivos de áudio e vídeo, incluindo arquivos criptografados. Nenhum tráfego sai do dispositivo por esse canal."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI использует внутренний сервер localhost для потоковой передачи ваших аудио- и видеофайлов, включая зашифрованные файлы. Через этот канал трафик не покидает устройство."
+            "value" : "Tsubame Cloud использует внутренний сервер localhost для потоковой передачи ваших аудио- и видеофайлов, включая зашифрованные файлы. Через этот канал трафик не покидает устройство."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI 使用内部 localhost 服务器来流式传输你的音频/视频文件，包括加密文件。此通道不会让任何流量离开你的设备。"
+            "value" : "Tsubame Cloud 使用内部 localhost 服务器来流式传输你的音频/视频文件，包括加密文件。此通道不会让任何流量离开你的设备。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rclone GUI 使用內部 localhost 伺服器串流你的音訊/影片檔案，包括加密檔案。此通道不會讓任何流量離開你的裝置。"
+            "value" : "Tsubame Cloud 使用內部 localhost 伺服器串流你的音訊/影片檔案，包括加密檔案。此通道不會讓任何流量離開你的裝置。"
           }
         }
       }
@@ -430,8 +442,27 @@
         }
       }
     },
-    "Sauvegarde chiffrée Rclone GUI" : {
-
+    "Sauvegarde chiffrée Tsubame Cloud" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tsubame Cloud encrypted backup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde chiffrée Tsubame Cloud"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tsubame Cloud 暗号化バックアップ"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

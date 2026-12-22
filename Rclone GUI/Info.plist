@@ -10,7 +10,7 @@
 		<string>processing</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Rclone GUI utilise un serveur localhost interne pour streamer vos fichiers (audio/vidéo), y compris les fichiers chiffrés. Aucun trafic ne quitte votre appareil par cette voie.</string>
+	<string>Tsubame Cloud utilise un serveur localhost interne pour streamer vos fichiers (audio/vidéo), y compris les fichiers chiffrés. Aucun trafic ne quitte votre appareil par cette voie.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID protège l'accès à votre configuration rclone et à vos identifiants stockés.</string>
 	<key>NSCameraUsageDescription</key>
@@ -18,12 +18,12 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Permet d'uploader vos photos et vidéos vers vos remotes rclone.</string>
 	<key>RcloneKeychainAccessGroup</key>
-	<string>$(DEVELOPMENT_TEAM).com.rougetet.rclone-gui</string>
+	<string>$(DEVELOPMENT_TEAM).com.nemuinyo.tsubame-cloud</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.rougetet.rclone-gui.transfer-resume</string>
-		<string>com.rougetet.rclone-gui.refresh</string>
-		<string>com.rougetet.rclone-gui.photo-sync</string>
+		<string>com.nemuinyo.tsubame-cloud.transfer-resume</string>
+		<string>com.nemuinyo.tsubame-cloud.refresh</string>
+		<string>com.nemuinyo.tsubame-cloud.photo-sync</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
@@ -33,14 +33,14 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Sauvegarde chiffrée Rclone GUI</string>
+			<string>Sauvegarde chiffrée Tsubame Cloud</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.rougetet.rclone-gui.rclonebackup</string>
+				<string>com.nemuinyo.tsubame-cloud.rclonebackup</string>
 			</array>
 		</dict>
 	</array>
@@ -48,9 +48,9 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>com.rougetet.rclone-gui.rclonebackup</string>
+			<string>com.nemuinyo.tsubame-cloud.rclonebackup</string>
 			<key>UTTypeDescription</key>
-			<string>Sauvegarde chiffrée Rclone GUI</string>
+			<string>Sauvegarde chiffrée Tsubame Cloud</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

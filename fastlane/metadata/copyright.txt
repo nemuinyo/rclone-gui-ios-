@@ -1,1 +1,1 @@
-© 2026 Vitalys Rougetet — De Troyane. Embeds rclone (Nick Craig-Wood, MIT).
+© 2026 nemuinyo. Fork of rclone-gui-ios (MPL-2.0); rclone by Nick Craig-Wood.

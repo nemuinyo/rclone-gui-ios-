@@ -1,190 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Rclone GUI — Privacy Policy</title>
-<meta name="description" content="Rclone GUI privacy policy — no analytics, no trackers, no backend server. Your data and keys stay on your device."/>
-<link rel="canonical" href="https://rclone.rougetet.com/privacy.html"/>
-<meta name="robots" content="index,follow"/>
-<meta name="theme-color" content="#7C3AED"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tsubame Cloud — Politique de confidentialité</title>
+<meta name="description" content="Politique de confidentialité de Tsubame Cloud : aucune analytique, aucun suivi, aucun serveur dorsal."/>
+<meta name="theme-color" content="#1E1B4B"/>
 <link rel="icon" href="icon.png"/>
 <style>
-  :root{--accent:#7C3AED;--accent-deep:#5B21B6;--ink:#0B0820;--muted:#6B6580;--line:rgba(11,8,32,.10);--bg:#FBFAFF}
+  :root{--bg:#0f1024;--panel:#181a38;--ink:#f5f3ff;--muted:#b9b6d6;--accent:#f4a261;--line:rgba(255,255,255,.12)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
-  header.nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);
-    background:rgba(251,250,255,.82);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:10px;height:58px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink)}
-  .brand img{width:28px;height:28px;border-radius:7px}
-  .nav-sp{flex:1}
-  h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-1px;margin:36px 0 4px}
-  h2{font-size:24px;font-weight:800;letter-spacing:-.4px;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line)}
-  h3{font-size:18px;font-weight:700;margin:26px 0 0}
-  p,li{font-size:15.5px;color:#221c3a}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+  .brand img{width:44px;height:44px;border-radius:11px}
+  nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  a{color:var(--accent)}
+  h1{font-size:clamp(28px,5vw,40px);margin:34px 0 4px}
+  h2{font-size:21px;margin:34px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{color:#e7e4f7}
   .muted{color:var(--muted)}
-  ul{padding-left:20px}
-  li{margin:5px 0}
   table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
   th,td{text-align:left;padding:9px 10px;border:1px solid var(--line);vertical-align:top}
-  th{background:rgba(124,58,237,.06);font-weight:700}
-  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;background:rgba(11,8,32,.06);padding:1px 5px;border-radius:5px;font-size:13.5px}
-  hr{border:none;border-top:1px solid var(--line);margin:30px 0}
-  footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;color:var(--muted);font-size:13.5px}
+  th{background:rgba(244,162,97,.10)}
+  code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:13.5px}
+  footer{margin:48px 0 34px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap nav-in">
-  <a class="brand" href="/"><img src="icon.png" alt="Rclone GUI"/>Rclone GUI</a>
-  <div class="nav-sp"></div>
-  <a href="/transparency.html">Transparence</a>
-  <a href="/">&larr; Home</a>
+<header><div class="wrap">
+  <div class="brand"><img src="icon.png" alt="Tsubame Cloud"/>Tsubame Cloud</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="privacy.html">Confidentialité</a>
+    <a href="transparency.html">Transparence</a>
+    <a href="https://github.com/nemuinyo/rclone-gui-ios-/issues">Support</a>
+  </nav>
 </div></header>
-
 <main class="wrap">
-  <h1>Privacy Policy</h1>
-  <p class="muted"><strong>Dernière mise à jour : 4 décembre 2026</strong><br/><em>Last updated: December 4, 2026</em></p>
+  <h1>Politique de confidentialité</h1>
+  <p class="muted">Dernière mise à jour : 22 décembre 2026</p>
 
-  <hr/>
-  <h2>Français</h2>
-  <p>Rclone GUI (« l'application ») est un client iOS pour rclone permettant de connecter, naviguer et synchroniser vos fichiers entre votre appareil et vos services de stockage cloud personnels (Amazon S3, Backblaze B2, Cloudflare R2, Dropbox, Google Drive, Microsoft OneDrive, Storj, Wasabi, et plus de 60 autres backends compatibles rclone).</p>
+  <p>Tsubame Cloud (« l’application ») est un fork libre et non officiel du client rclone-gui-ios pour iOS et macOS. Cette politique décrit les données traitées par l’application.</p>
 
-  <h3>1. Données que nous ne collectons pas</h3>
-  <p>L'application <strong>ne collecte, ne transmet et ne stocke aucune donnée personnelle sur un serveur que nous contrôlons</strong>. Nous ne possédons aucun serveur dorsal.</p>
-  <p>Concrètement :</p>
+  <h2>Résumé</h2>
   <ul>
-    <li>Aucune analytics, aucun SDK de tracking, aucun outil tiers de mesure d'audience.</li>
-    <li>Aucune télémétrie d'usage.</li>
-    <li>Aucun rapport de crash transmis à un tiers autre qu'Apple (TestFlight / App Store Connect, conformément à vos réglages iOS « Partager l'analyse iPhone »).</li>
-    <li>Aucun identifiant publicitaire (IDFA) n'est lu.</li>
-    <li>Aucun compte ni inscription n'est requis pour utiliser l'application.</li>
+    <li>Aucun serveur dorsal contrôlé par l’éditeur du fork.</li>
+    <li>Aucune analytique, aucun SDK publicitaire, aucun traceur, aucun identifiant publicitaire (IDFA).</li>
+    <li>Aucun compte ni inscription ; toutes les fonctions sont gratuites et déverrouillées.</li>
+    <li>La configuration rclone et les identifiants restent sur l’appareil.</li>
   </ul>
 
-  <h3>2. Données stockées localement sur votre appareil</h3>
-  <p>Pour fonctionner, l'application stocke les éléments suivants <strong>uniquement sur votre appareil</strong>, jamais sur un serveur distant que nous contrôlons :</p>
+  <h2>Données stockées localement</h2>
   <table>
-    <tr><th>Donnée</th><th>Emplacement</th><th>Chiffrement</th></tr>
-    <tr><td>Configuration rclone (URLs des remotes, identifiants)</td><td>Conteneur sandbox de l'app + App Group</td><td>Chiffrée au repos avec ChaCha20-Poly1305 ; clé maître dans le Trousseau iOS</td></tr>
-    <tr><td>Jetons OAuth des fournisseurs cloud que vous configurez</td><td>Trousseau iOS partagé du groupe d'app</td><td>Chiffrement matériel du Trousseau iOS</td></tr>
-    <tr><td>Préférences d'interface</td><td>UserDefaults</td><td>Aucun (préférences non sensibles)</td></tr>
-    <tr><td>Fichiers téléchargés ou pré-cachés</td><td>Dossier Caches / FileProvider du sandbox</td><td>Protection iOS <code>.completeFileProtection</code></td></tr>
-    <tr><td>Diagnostics IPC FileProvider (logs techniques)</td><td>Conteneur App Group</td><td>Identifiants remote/chemin <strong>hachés SHA-256</strong> avant écriture</td></tr>
+    <tr><th>Donnée</th><th>Emplacement</th><th>Protection</th></tr>
+    <tr><td>Configuration rclone (remotes, jetons OAuth, identifiants)</td><td>Conteneur de l’app et App Group</td><td>Chiffrée au repos ; clé dans le trousseau iOS</td></tr>
+    <tr><td>Préférences d’interface et réglages des remotes</td><td>UserDefaults / App Group</td><td>Données non sensibles</td></tr>
+    <tr><td>Fichiers téléchargés et cache média</td><td>Dossiers Caches / FileProvider</td><td>Protection des fichiers iOS</td></tr>
+    <tr><td>Journaux techniques FileProvider</td><td>Conteneur App Group</td><td>Identifiants hachés avant écriture</td></tr>
   </table>
-  <p>Vous pouvez à tout moment effacer ces données en désinstallant l'application.</p>
+  <p>La désinstallation de l’application efface ces données locales. Les fichiers déjà transférés vers vos services cloud restent sur ces services, selon leurs propres politiques.</p>
 
-  <h3>3. Communications réseau</h3>
-  <p>L'application communique directement avec :</p>
+  <h2>Communications réseau</h2>
+  <p>L’application n’effectue des requêtes que vers :</p>
   <ul>
-    <li><strong>Les services cloud que vous configurez vous-même</strong> (S3, Google Drive, etc.) via leur API officielle, en HTTPS. Vos identifiants et tokens transitent uniquement entre votre appareil et ces services. Apple App Transport Security (ATS) est activé sans exception.</li>
-    <li><strong>Un serveur HTTP localhost (<code>127.0.0.1</code>)</strong> lancé par l'application pour permettre à AVPlayer de lire vos vidéos déchiffrées à la volée. Ce trafic ne quitte jamais l'appareil.</li>
-    <li><strong>Aucun autre serveur.</strong> Pas de domaine sous notre contrôle, pas de webhook, pas de service tiers de notification.</li>
+    <li>les services de stockage cloud que vous configurez vous-même (via rclone) ;</li>
+    <li>les points d’authentification OAuth des fournisseurs choisis ;</li>
+    <li>les services Apple nécessaires au fonctionnement du système (par exemple iCloud/StoreKit le cas échéant) ;</li>
+    <li><code>127.0.0.1</code>, un serveur local loopback utilisé pour la lecture audio/vidéo, qui ne quitte pas l’appareil.</li>
   </ul>
-  <p>Vous pouvez le <strong>vérifier vous-même</strong> (moniteur in-app « 0 appel maison », inspection au proxy, build reproductible) : voir la page <a href="/transparency.html">Transparence</a>.</p>
+  <p>Aucune donnée n’est envoyée à l’éditeur du fork. Les liens « GitHub » et « Signaler un problème » ouvrent votre navigateur ou l’app GitHub vers le dépôt <a href="https://github.com/nemuinyo/rclone-gui-ios-">github.com/nemuinyo/rclone-gui-ios-</a> ; les informations que vous y publiez sont régies par GitHub.</p>
 
-  <h3>4. Authentification biométrique (Face ID / Touch ID)</h3>
-  <p>Si vous activez la protection biométrique, l'application utilise <code>LocalAuthentication</code> pour vérifier votre identité au lancement. <strong>La biométrie ne quitte jamais le Secure Enclave de votre iPhone</strong> et n'est jamais transmise à l'application ni à nous. Apple n'expose qu'un résultat booléen.</p>
+  <h2>Enfants et publicité</h2>
+  <p>L’application ne contient ni publicité ni achat intégré, et ne collecte sciemment aucune donnée concernant les enfants.</p>
 
-  <h3>5. Photos et bibliothèque média</h3>
-  <p>Si vous activez la synchronisation photo, l'application accède à votre photothèque uniquement pour uploader les éléments que vous lui désignez, vers le service cloud que vous avez configuré. Aucune photo n'est envoyée à un autre destinataire.</p>
-
-  <h3>6. Extension Fichiers (File Provider)</h3>
-  <p>L'extension intégrée à l'app Fichiers d'Apple opère dans un sandbox iOS distinct. Elle ne dispose que des permissions nécessaires pour énumérer et matérialiser les fichiers que vous demandez à ouvrir.</p>
-
-  <h3>7. Vos droits (RGPD)</h3>
-  <p>L'application ne nous transmet aucune donnée personnelle : de ce côté-là, il n'existe rien à supprimer, exporter ou rectifier. Pour révoquer un accès cloud, retirez l'autorisation dans le tableau de bord du service concerné (par exemple : <code>myaccount.google.com/permissions</code>).</p>
-  <p>Le <strong>site web</strong> est le seul endroit où des données peuvent nous parvenir, et uniquement si vous nous les confiez vous-même (section 8). Pour exercer vos droits d'accès, de rectification ou d'effacement, écrivez à <a href="mailto:vitalys@rougetet.com">vitalys@rougetet.com</a>.</p>
-
-  <h3>8. Le site web : forum public et codes d'essai</h3>
-  <p>L'application ne contacte aucun serveur nous appartenant. Le site <code>rclone.rougetet.com</code>, lui, propose deux services facultatifs. Le site, ces deux services et leur base de données sont hébergés sur un serveur loué à OVH, en France. Les visites passent par Cloudflare, qui protège le site et le met en cache ; comme tout intermédiaire réseau, il voit votre adresse IP.</p>
-  <p><strong>Forum public</strong> (<a href="forum.html">rclone.rougetet.com/forum.html</a>) — aucun compte n'est nécessaire.</p>
-  <ul>
-    <li><strong>Le pseudo</strong> que vous saisissez est <em>public</em> : il s'affiche à côté de votre message. Rien ne vous oblige à utiliser votre vrai nom.</li>
-    <li><strong>Votre e-mail est facultatif</strong>. Il n'est jamais affiché, jamais renvoyé par l'API publique et sert uniquement à vous répondre au sujet de votre message. Aucune newsletter, aucune revente, aucun partage.</li>
-    <li><strong>Votre adresse IP n'est pas conservée.</strong> Nous en stockons une empreinte SHA-256 salée, non réversible, avec un sel différent pour limiter les publications abusives et pour compter un vote par personne.</li>
-    <li><strong>Suppression</strong> : chaque message publié vous laisse un jeton dans le stockage local de votre navigateur, qui vous permet de le supprimer vous-même à tout moment. Si vous avez changé de navigateur, écrivez-nous.</li>
-    <li>Les messages sont publiés immédiatement et modérés a posteriori : un contenu illégal, hors sujet ou publicitaire peut être masqué ou supprimé.</li>
-  </ul>
-  <p><strong>Codes d'essai</strong> — si vous demandez un mois offert, votre e-mail est enregistré afin de vous envoyer le code et de garantir un seul code par personne, avec une empreinte de votre adresse IP dans le même but. L'opt-in newsletter est facultatif et révocable à tout moment en nous écrivant.</p>
-
-  <h3>9. Logiciel libre</h3>
-  <p>L'application embarque <a href="https://rclone.org">rclone</a> (MIT) et plusieurs bibliothèques open source. Le code source de Rclone GUI est disponible sur GitHub : <a href="https://github.com/VitalysRDT/rclone-gui-ios">github.com/VitalysRDT/rclone-gui-ios</a>.</p>
-
-  <h3>10. Contact</h3>
-  <p><strong>Vitalys Rougetet — De Troyane</strong><br/>Email : <a href="mailto:vitalys@rougetet.com">vitalys@rougetet.com</a></p>
-
-  <hr/>
-  <h2>English</h2>
-  <p>Rclone GUI (the "App") is an iOS client for rclone that lets you connect, browse, and sync files between your device and your own cloud storage services (Amazon S3, Backblaze B2, Cloudflare R2, Dropbox, Google Drive, Microsoft OneDrive, Storj, Wasabi, and 60+ other rclone-compatible backends).</p>
-
-  <h3>1. Data we do not collect</h3>
-  <p>The App <strong>does not collect, transmit, or store any personal data on any server we control</strong>. We operate no backend infrastructure.</p>
-  <p>Specifically:</p>
-  <ul>
-    <li>No analytics, no tracking SDK, no third-party audience measurement.</li>
-    <li>No usage telemetry.</li>
-    <li>No crash reporting to any party other than Apple (TestFlight / App Store Connect, subject to your "Share iPhone Analytics" iOS setting).</li>
-    <li>No reading of the advertising identifier (IDFA).</li>
-    <li>No account or sign-up required.</li>
-  </ul>
-
-  <h3>2. Data stored locally on your device</h3>
-  <p>To function, the App stores the following items <strong>only on your device</strong>, never on a remote server we control:</p>
-  <table>
-    <tr><th>Data</th><th>Location</th><th>Encryption</th></tr>
-    <tr><td>Rclone configuration (remote URLs, credentials)</td><td>App sandbox + App Group container</td><td>At-rest ChaCha20-Poly1305; master key in iOS Keychain</td></tr>
-    <tr><td>OAuth tokens for the cloud providers you configure</td><td>Shared iOS Keychain (app group)</td><td>iOS Keychain hardware encryption</td></tr>
-    <tr><td>UI preferences</td><td>UserDefaults</td><td>None (non-sensitive)</td></tr>
-    <tr><td>Downloaded / pre-cached files</td><td>Caches / FileProvider sandbox folder</td><td>iOS <code>.completeFileProtection</code></td></tr>
-    <tr><td>FileProvider IPC diagnostics (technical logs)</td><td>App Group container</td><td>Remote names and paths <strong>SHA-256 hashed</strong> before writing</td></tr>
-  </table>
-  <p>You can erase all of this at any time by uninstalling the App.</p>
-
-  <h3>3. Network communications</h3>
-  <p>The App talks directly to:</p>
-  <ul>
-    <li><strong>The cloud services you configure yourself</strong> (S3, Google Drive, etc.) via their official APIs over HTTPS. Your credentials and tokens travel only between your device and those services. Apple App Transport Security (ATS) is enabled with no exception.</li>
-    <li><strong>A localhost HTTP server (<code>127.0.0.1</code>)</strong> spawned by the App to let AVPlayer stream your decrypted media on the fly. This traffic never leaves the device.</li>
-    <li><strong>No other servers.</strong> No domain under our control, no webhook, no third-party notification service.</li>
-  </ul>
-  <p>You can <strong>verify this yourself</strong> (in-app "zero phone-home" monitor, proxy inspection, reproducible build): see the <a href="/transparency.html">Transparency</a> page.</p>
-
-  <h3>4. Biometric authentication (Face ID / Touch ID)</h3>
-  <p>If you enable biometric protection, the App uses <code>LocalAuthentication</code> to verify you at launch. <strong>Biometric data never leaves the Secure Enclave of your iPhone</strong> and is never transmitted to the App or to us. Apple exposes only a pass/fail boolean.</p>
-
-  <h3>5. Photos and media library</h3>
-  <p>If you enable photo sync, the App accesses your photo library only to upload the items you explicitly select, to the cloud service you configured. No photo is sent to any other recipient.</p>
-
-  <h3>6. Files extension (File Provider)</h3>
-  <p>The Apple Files extension shipped with the App operates in its own iOS sandbox. It holds only the permissions required to enumerate and materialize the files you ask to open.</p>
-
-  <h3>7. Your rights (GDPR / CCPA)</h3>
-  <p>The App transmits no personal data to us, so on that side there is nothing to delete, export, or rectify. To revoke a cloud access, remove the authorization in that service's dashboard (e.g. <code>myaccount.google.com/permissions</code>).</p>
-  <p>The <strong>website</strong> is the only place where data can reach us, and only if you hand it over yourself (section 8). To exercise your right of access, rectification or erasure, write to <a href="mailto:vitalys@rougetet.com">vitalys@rougetet.com</a>.</p>
-
-  <h3>8. The website: public forum and trial codes</h3>
-  <p>The App contacts no server of ours. The <code>rclone.rougetet.com</code> website, however, offers two optional services. The website, both services and their database are hosted on a server rented from OVH, in France. Visits go through Cloudflare, which protects and caches the website; like any network intermediary, it sees your IP address.</p>
-  <p><strong>Public forum</strong> (<a href="forum.html">rclone.rougetet.com/forum.html</a>) — no account required.</p>
-  <ul>
-    <li><strong>The display name</strong> you type is <em>public</em>: it appears next to your post. Nothing requires it to be your real name.</li>
-    <li><strong>Your e-mail is optional.</strong> It is never displayed, never returned by the public API, and is used only to get back to you about your post. No newsletter, no resale, no sharing.</li>
-    <li><strong>Your IP address is not kept.</strong> We store a salted, non-reversible SHA-256 fingerprint of it, with a different salt for rate limiting and for counting one vote per person.</li>
-    <li><strong>Deletion</strong>: every post leaves a token in your browser's local storage, which lets you delete it yourself at any time. If you have switched browsers, write to us.</li>
-    <li>Posts go live immediately and are moderated afterwards: illegal, off-topic or promotional content may be hidden or removed.</li>
-  </ul>
-  <p><strong>Trial codes</strong> — if you request a free month, your e-mail is recorded so we can send you the code and enforce one code per person, along with a fingerprint of your IP address for the same purpose. The newsletter opt-in is optional and can be withdrawn at any time by writing to us.</p>
-
-  <h3>9. Open source</h3>
-  <p>The App embeds <a href="https://rclone.org">rclone</a> (MIT) and several open-source libraries. The Rclone GUI source code is available on GitHub: <a href="https://github.com/VitalysRDT/rclone-gui-ios">github.com/VitalysRDT/rclone-gui-ios</a>.</p>
-
-  <h3>10. Contact</h3>
-  <p><strong>Vitalys Rougetet — De Troyane</strong><br/>Email: <a href="mailto:vitalys@rougetet.com">vitalys@rougetet.com</a></p>
+  <h2>Modifications et contact</h2>
+  <p>Toute modification de cette politique sera publiée dans ce dépôt. Pour toute question, ouvrez une <a href="https://github.com/nemuinyo/rclone-gui-ios-/issues">issue GitHub</a>.</p>
 </main>
-
-<footer><div class="wrap">© Rclone GUI — <a href="/">rclone.rougetet.com</a> · <a href="https://github.com/VitalysRDT/rclone-gui-ios">GitHub</a></div></footer>
+<footer><div class="wrap">Tsubame Cloud est un fork non officiel, non affilié au projet rclone ni au projet rclone-gui-ios d’origine. « rclone » est une marque de Nick Craig-Wood.</div></footer>
 </body>
 </html>

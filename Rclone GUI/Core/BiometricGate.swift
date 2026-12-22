@@ -24,7 +24,7 @@ public enum BiometricReason: Sendable {
     nonisolated var localized: String {
         switch self {
         case .appOpen:
-            return NSLocalizedString("Déverrouiller Rclone GUI", comment: "FaceID prompt at app open")
+            return NSLocalizedString("Déverrouiller Tsubame Cloud", comment: "FaceID prompt at app open")
         case .configRead:
             return NSLocalizedString("Accéder à votre configuration rclone", comment: "FaceID prompt before reading rclone.conf")
         case .configWrite:

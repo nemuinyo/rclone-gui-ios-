@@ -96,7 +96,7 @@ struct ChangelogView: View {
         Release(
             version: "2.1.1", dateFR: "Août 2026", dateEN: "August 2026",
             itemsFR: [
-                "Dossiers chiffrés : correction d’un problème où Rclone GUI ou Fichiers pouvait afficher un dossier crypt vide ou incomplet alors que ses fichiers étaient toujours présents.",
+                "Dossiers chiffrés : correction d’un problème où Tsubame Cloud ou Fichiers pouvait afficher un dossier crypt vide ou incomplet alors que ses fichiers étaient toujours présents.",
                 "Envoi depuis Fichiers : les fichiers déposés dans un dossier chiffré sont maintenant préparés dans une zone temporaire sécurisée, puis le dossier s’actualise automatiquement.",
                 "Fichiers plus réactif : les anciennes demandes sont nettoyées, les doublons regroupés et une erreur de listing ne peut plus faire passer un dossier pour vide.",
                 "Liens publics : pour les remotes compatibles, générez un lien via rclone ou utilisez un domaine CDN personnalisé, puis copiez ou partagez l’URL en texte brut, Markdown ou HTML.",
@@ -105,7 +105,7 @@ struct ChangelogView: View {
                 "Achat à vie : l’app distingue désormais l’accès permanent d’un abonnement renouvelable et rappelle qu’un abonnement Apple existant doit être annulé séparément.",
             ],
             itemsEN: [
-                "Encrypted folders: fixed an issue where Rclone GUI or Files could show a crypt folder as empty or incomplete even though its files were still present.",
+                "Encrypted folders: fixed an issue where Tsubame Cloud or Files could show a crypt folder as empty or incomplete even though its files were still present.",
                 "Uploads from Files: files dropped into an encrypted folder are now prepared in secure temporary storage, then the folder refreshes automatically.",
                 "More responsive Files integration: old requests are cleaned up, duplicates are coalesced, and a listing error can no longer make a folder look empty.",
                 "Public links: for supported remotes, generate a link through rclone or use a custom CDN domain, then copy or share the URL as plain text, Markdown, or HTML.",

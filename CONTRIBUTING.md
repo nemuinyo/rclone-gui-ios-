@@ -1,6 +1,11 @@
-# Contributing to Rclone GUI
+# Contributing to Tsubame Cloud
 
 Merci de votre intérêt ! / Thanks for your interest!
+
+Tsubame Cloud est un fork non officiel de
+[`VitalysRDT/rclone-gui-ios`](https://github.com/VitalysRDT/rclone-gui-ios).
+Merci d’ouvrir les rapports de bugs et propositions via les
+[issues GitHub du fork](https://github.com/nemuinyo/rclone-gui-ios-/issues).
 
 ## Ground rules
 
@@ -9,7 +14,7 @@ Merci de votre intérêt ! / Thanks for your interest!
 - Every commit must be **signed off** (Developer Certificate of Origin):
 
   ```
-  git commit -s -m "fix: …"
+  git commit -s -m "fix: ..."
   ```
 
   The `Signed-off-by:` trailer certifies that you wrote the change or have
@@ -18,7 +23,7 @@ Merci de votre intérêt ! / Thanks for your interest!
 
 ## Building
 
-1. Xcode 26+ (the project also builds with the Xcode 27 beta), Go 1.22+.
+1. Xcode 26+ (or the pinned Xcode in `.xcode-version`), Go 1.22+.
 2. Build the librclone xcframework once:
 
    ```bash
@@ -26,8 +31,9 @@ Merci de votre intérêt ! / Thanks for your interest!
    ```
 
    This produces `Frameworks/RcloneKit.xcframework` (iOS arm64 + macOS arm64).
-   Without it the app falls back to a mock rclone engine in DEBUG.
-3. Open `Rclone GUI.xcodeproj` and build the `Rclone GUI` scheme.
+3. Open `Rclone GUI.xcodeproj` and build the `Rclone GUI` scheme. The internal
+   target/scheme names remain upstream-compatible; the user-visible app name
+   is **Tsubame Cloud**.
 
 ## Tests
 
@@ -36,15 +42,27 @@ Merci de votre intérêt ! / Thanks for your interest!
 
 Please run both before opening a PR, and add tests for any bug fix.
 
-## Localization
+## Localization and fork customizations
 
-User-facing strings are French-first (`sourceLanguage: fr`) in
-`Rclone GUI/Localizable.xcstrings` with an English translation. Add both
-when introducing new strings.
+- User-facing strings are French-first (`sourceLanguage: fr`) in
+  `Rclone GUI/Localizable.xcstrings`.
+- Fork Japanese overrides live in `fork/ja_overrides.json` and fork-only
+  strings in `fork/extra_strings.json`. Apply/verify with:
+
+  ```bash
+  python3 scripts/fork/apply-locales.py
+  python3 scripts/fork/apply-locales.py --check
+  ```
+
+- Brand/identifier replacements, metadata and docs are re-applied from
+  `fork/` by the scripts in `scripts/fork/` (see `AGENTS.md`).
 
 ## Scope notes
 
-- StoreKit products, App Store metadata and brand assets are **not** open to
-  contribution (see [TRADEMARKS.md](TRADEMARKS.md)).
-- Anything that sends user data off-device is out of scope by design: the
-  app's core promise is that configs and keys never leave the device.
+- StoreKit products, App Store metadata, the app icon and brand assets are
+  fork-owned and **not** open to contribution in the same way as upstream
+  (see [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE.md](NOTICE.md)).
+- Keep the fork free/unlocked: do not reintroduce subscription/paywall gates
+  in core flows (`ForkConfig.freeUnlocked` must remain supported).
+- Do not add backend services, analytics or tracking: the app’s core promise
+  is that configs and keys never leave the device.

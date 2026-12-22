@@ -1,1 +1,1 @@
-S3, Drive, Dropbox, Filen, Internxt, Drime, Storj und 70+ Clouds — Ende-zu-Ende verschlüsselt in der iOS-Dateien-App, mit PhotoSync und Offline-Streaming.
+Tsubame Cloud ist ein kostenloser, freigeschalteter Fork des rclone-Clients für iOS/macOS. Alle Funktionen inklusive Dateien-App, verschlüsselter Konfiguration, PhotoSync und Streaming. Kein Abo, kein Tracking, kein Server.

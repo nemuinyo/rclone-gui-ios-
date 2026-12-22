@@ -72,6 +72,14 @@ public final class SubscriptionService: ObservableObject {
     /// À appeler une fois au démarrage de l'app (.task racine). Lance la
     /// résolution initiale et l'écoute des updates StoreKit en arrière-plan.
     public func bootstrap() {
+        if ForkConfig.freeUnlocked {
+            // Fork free mode: no trial anchor, no StoreKit bootstrap/updates.
+            let unlocked = SubscriptionSnapshot(entitlement: .active, updatedAt: Date())
+            if snapshot != unlocked {
+                snapshot = unlocked
+            }
+            return
+        }
         // Ancre l'essai gratuit au tout premier lancement (idempotent et
         // robuste à la réinstallation via Keychain + iCloud KVS). Doit se faire
         // AVANT refreshEntitlements() pour que le premier snapshot reflète
@@ -84,6 +92,7 @@ public final class SubscriptionService: ObservableObject {
     /// Ré-évalue les entitlements (essai local inclus). À appeler quand l'app
     /// repasse au premier plan : l'essai a pu expirer pendant qu'elle dormait.
     public func refreshOnForeground() {
+        if ForkConfig.freeUnlocked { return }
         Task { await refreshEntitlements() }
     }
 

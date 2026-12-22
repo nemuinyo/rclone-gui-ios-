@@ -108,7 +108,7 @@ struct MainTabView: View {
             }
             .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 300)
-            .navigationTitle("Rclone GUI")
+            .navigationTitle("Tsubame Cloud")
         } detail: {
             NavigationStack {
                 detailView(for: selection)

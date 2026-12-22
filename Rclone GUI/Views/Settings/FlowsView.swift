@@ -70,8 +70,8 @@ struct FlowsView: View {
                             .foregroundStyle(.purple)
                     }
                     Text(verbatim: useFrench
-                         ? "Composez vos propres automatisations dans l'app Raccourcis avec les actions de Rclone GUI. Tout s'exécute sur votre appareil — aucun serveur, aucun tracking."
-                         : "Build your own automations in the Shortcuts app using Rclone GUI actions. Everything runs on your device — no server, no tracking.")
+                         ? "Composez vos propres automatisations dans l'app Raccourcis avec les actions de Tsubame Cloud. Tout s'exécute sur votre appareil — aucun serveur, aucun tracking."
+                         : "Build your own automations in the Shortcuts app using Tsubame Cloud actions. Everything runs on your device — no server, no tracking.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -111,8 +111,8 @@ struct FlowsView: View {
                 }
             } footer: {
                 Text(verbatim: useFrench
-                     ? "Astuce : dans Raccourcis → onglet Automatisation, déclenchez « Sauvegarder mes photos » chaque nuit, quand l'appareil est en charge. Vous pouvez aussi demander à Siri : « Sauvegarder mes photos avec Rclone GUI »."
-                     : "Tip: in Shortcuts → Automation tab, trigger \"Back up my photos\" every night while charging. You can also ask Siri: \"Back up my photos with Rclone GUI\".")
+                     ? "Astuce : dans Raccourcis → onglet Automatisation, déclenchez « Sauvegarder mes photos » chaque nuit, quand l'appareil est en charge. Vous pouvez aussi demander à Siri : « Sauvegarder mes photos avec Tsubame Cloud »."
+                     : "Tip: in Shortcuts → Automation tab, trigger \"Back up my photos\" every night while charging. You can also ask Siri: \"Back up my photos with Tsubame Cloud\".")
             }
         }
         .navigationTitle(useFrench ? "Flows" : "Flows")

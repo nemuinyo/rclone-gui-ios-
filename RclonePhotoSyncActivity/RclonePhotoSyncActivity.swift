@@ -68,7 +68,7 @@ struct PhotoSyncStatusProvider: TimelineProvider {
     /// JSON). Hardcodé sur `group.com.rougetet.rclone-gui` — le widget
     /// extension n'importe pas AppGroup.swift.
     private func readSnapshot() -> PhotoSyncStatusEntry? {
-        guard let defaults = UserDefaults(suiteName: "group.com.rougetet.rclone-gui"),
+        guard let defaults = UserDefaults(suiteName: "group.com.nemuinyo.tsubame-cloud"),
               let data = defaults.data(forKey: "photosync.widgetSnapshot"),
               let snap = try? JSONDecoder().decode(PhotoSyncWidgetSnapshot.self, from: data) else {
             return nil

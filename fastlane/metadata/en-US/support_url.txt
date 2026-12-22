@@ -1,1 +1,1 @@
-https://github.com/VitalysRDT/rclone-gui-ios/issues
+https://github.com/nemuinyo/rclone-gui-ios-/issues

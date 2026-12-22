@@ -10,7 +10,7 @@ import SwiftUI
 import WidgetKit
 
 struct RclonePhotoSyncActivityControl: ControlWidget {
-    static let kind: String = "com.rougetet.rclone-gui.RclonePhotoSyncActivity"
+    static let kind: String = "com.nemuinyo.tsubame-cloud.RclonePhotoSyncActivity"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(

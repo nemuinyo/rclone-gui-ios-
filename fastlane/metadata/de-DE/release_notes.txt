@@ -1,5 +1,5 @@
-Neu in Version 2.1.2:
-- Benutzerdefinierte CDN-Domains: Entfernen Sie optional ein Pfadpräfix, etwa den von Qiniu Kodo oder anderen S3-kompatiblen Speichern zurückgegebenen Bucket-Namen.
-- PhotoSync abbrechen: Stoppen Sie die Synchronisierung, leeren Sie den lokalen Index und die Warteschlange und ändern Sie anschließend Alben oder Zielordner. Bereits hochgeladene Dateien bleiben im Remote-Speicher.
-- PhotoSync-Alben auf dem Mac: Die Auswahl wird sofort aktualisiert und nur Fotos aus den gewählten Alben werden indexiert und synchronisiert.
-- Zuverlässigere PhotoSync-Pause: Sie unterbricht den laufenden Fotos-Export und rclone-Batch, ohne andere Übertragungen zu pausieren.
+Neuerungen im Tsubame-Cloud-Fork:
+- Alle Funktionen freigeschaltet und kostenlos (kein Abo, keine Paywall)
+- Vollständige japanische Lokalisierung
+- Eigener Name, eigenes Symbol und eigene Bundle-Kennungen
+- Basiert auf dem Upstream-Projekt rclone-gui-ios 2.1.2

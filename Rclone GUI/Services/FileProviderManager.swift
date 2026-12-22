@@ -23,8 +23,8 @@ public final class FileProviderManager {
     public static let shared = FileProviderManager()
     private init() {}
 
-    public static let domainIdentifier = NSFileProviderDomainIdentifier("com.rougetet.rclone-gui.main")
-    public static let domainDisplayName = "Rclone GUI"
+    public static let domainIdentifier = NSFileProviderDomainIdentifier("com.nemuinyo.tsubame-cloud.main")
+    public static let domainDisplayName = "Tsubame Cloud"
 
     // Coalescing des signalEnumerator : iOS Files.app recharge à chaque
     // signal, donc 100 manifests écrits en rafale = 100 reloads inutiles.

@@ -1,1 +1,1 @@
-https://rclone.rougetet.com
+https://github.com/nemuinyo/rclone-gui-ios-/issues

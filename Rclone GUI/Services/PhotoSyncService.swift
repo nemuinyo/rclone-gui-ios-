@@ -426,7 +426,7 @@ private nonisolated final class PhotoAssetDataWriter: @unchecked Sendable {
 public final class PhotoSyncService: NSObject, PHPhotoLibraryChangeObserver {
     public static let shared = PhotoSyncService()
 
-    public nonisolated static let processingIdentifier = "com.rougetet.rclone-gui.photo-sync"
+    public nonisolated static let processingIdentifier = "com.nemuinyo.tsubame-cloud.photo-sync"
 
     #if os(macOS)
     /// Planificateur d'activité d'arrière-plan macOS (équivalent BGProcessingTask).

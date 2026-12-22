@@ -23,8 +23,10 @@ struct SettingsView: View {
                     .listRowBackground(Color.clear)
             }
 
-            Section("Abonnement") {
-                SubscriptionStatusRow()
+            if !ForkConfig.freeUnlocked {
+                Section("Abonnement") {
+                    SubscriptionStatusRow()
+                }
             }
 
             Section("Configuration") {
@@ -263,19 +265,21 @@ struct SettingsView: View {
                     SettingsNavigationRow(
                         icon: "envelope.fill",
                         title: "Contacter le développeur",
-                        subtitle: "Bug, idée ou question — par e-mail",
+                        subtitle: "Bug, idée ou question — via GitHub",
                         tint: .blue
                     )
                 }
             }
 
             #if DEBUG
-            Section {
-                DebugTrialResetRow()
-            } header: {
-                Text("Développeur (DEBUG)")
-            } footer: {
-                Text("Efface l'ancre d'essai (Keychain + iCloud) pour rejouer les 7 jours. Absent du build App Store.")
+            if !ForkConfig.freeUnlocked {
+                Section {
+                    DebugTrialResetRow()
+                } header: {
+                    Text("Développeur (DEBUG)")
+                } footer: {
+                    Text("Efface l'ancre d'essai (Keychain + iCloud) pour rejouer les 7 jours. Absent du build App Store.")
+                }
             }
             #endif
         }

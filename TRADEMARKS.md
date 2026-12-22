@@ -36,3 +36,14 @@ distribute a build (App Store, TestFlight, direct download or otherwise), you
 graphical client built on top of [rclone](https://rclone.org) and is **not
 affiliated with nor endorsed by** the rclone project. Forks must respect the
 [rclone trademark policy](https://rclone.org/) in addition to this document.
+
+## Fork note (Tsubame Cloud)
+
+This repository is the unofficial fork **Tsubame Cloud** of
+`VitalysRDT/rclone-gui-ios`. In accordance with the rules above it uses a
+different app name, its own icon, its own bundle identifiers, App Group,
+Keychain access group and StoreKit configuration, and it replaces the
+upstream App Store metadata and public marketing pages with fork-owned
+content. See [NOTICE.md](NOTICE.md) for the attribution and asset summary.
+Tsubame Cloud is not the official “Rclone GUI” app and does not claim
+affiliation with or endorsement by the upstream author or the rclone project.

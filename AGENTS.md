@@ -19,7 +19,11 @@ AI エージェントは、ユーザーから「本家に追いついて」「up
 - push は自動でしない。作業完了後、ユーザーに「push してよければ」確認する。
 - 秘密鍵（`fastlane/*.p8` 等）を絶対にコミット・出力しない。
 - ライセンス: コードは MPL-2.0。名称・アイコン・App Store 掲載・バンドル ID は
-  `TRADEMARKS.md` により対象外。
+  `TRADEMARKS.md` により対象外。フォークは独自名 **Tsubame Cloud**、独自アイコン、
+  独自 Bundle ID（`com.nemuinyo.tsubame-cloud*`）、独自 App Group / Keychain /
+  StoreKit / App Store メタデータ / 公開ドキュメントを使用する。
+- フォーク独自変更は `fork/`（設定・翻訳・メタデータ・docs）と `scripts/fork/`
+  （再適用スクリプト）に分離してある。上流マージ後は必ず再適用スクリプトを実行する。
 
 ## 手順
 
@@ -95,9 +99,36 @@ git diff --stat upstream/main...HEAD           # 自分の独自変更概要
     `SubscriptionService.swift` / `SubscriptionStatus.swift` / `TrialStore.swift` /
     `RcloneFileProvider` の `ensureSubscriptionActive()` 周辺を変更した場合は、
     無効化ポイントがまだ有効か確認し、必要なら修正案を提示する。
+    フォーク側のスイッチは `Rclone GUI/Core/ForkConfig.swift` と
+    `RcloneFileProvider/ForkConfig.swift` の `freeUnlocked = true`。
+  - **ブランド・識別子・商標（`fork/brand.json` / `scripts/fork/apply-brand.py`）**
+    上流名 `Rclone GUI`・上流 Bundle ID `com.rougetet.*`・上流ドメイン/メールを
+    取り込まない。マージ後に `apply-brand.py` を実行し、`--check` が 0 件であることを確認。
+    上流の `docs/` マーケティングサイト、`web/`、`linkedin-*.md` は
+    `apply-site.py` がフォーク独自 docs に置き換え・削除する。
+  - **App Store メタデータ（`fork/metadata.json` / `scripts/fork/apply-metadata.py`）**
+    `fastlane/metadata/` は上流の有料マーケティング文・上流の個人メール/電話番号・
+    上流ブランドを含むため、必ず `apply-metadata.py` でフォーク独自内容に上書きする。
+  - **アイコン（`scripts/fork/generate-appicon.py`）**
+    上流のクラウド+リングのアイコンは使わず、`generate-appicon.py` で
+    ツバメのフォーク独自アイコンを再生成する（Pillow が必要）。
+  - **追加文字列・日本語化（`fork/ja_overrides.json` / `fork/extra_strings.json`）**
+    新規キーは `extra_strings.json`、既存キーの日本語は `ja_overrides.json` に置く。
+    上流がキーを変更して `WARN: override key not present` が出たらキーを追従し、
+    `apply-locales.py --check` を通す。
 - コンフリクトは解決後に `git add <file>`。全ファイル解決後:
   - merge なら `git commit --no-edit`
   - rebase なら `git rebase --continue`
+- merge が完了したら（コンフリクト解決後も）再適用スクリプトを実行する:
+  ```bash
+  python3 scripts/fork/apply-brand.py
+  python3 scripts/fork/apply-locales.py
+  python3 scripts/fork/apply-metadata.py
+  python3 scripts/fork/apply-site.py
+  python3 scripts/fork/generate-appicon.py
+  ```
+  `scripts/fork/sync-upstream.sh` はクリーンな作業ツリーでこれらを一括実行する
+  （dirty ツリー・`main` 以外では停止、コンフリクト時は勝手に中断/解決せず停止）。
 - どうしても判断できない場合は `git merge --abort`（または `git rebase --abort`）で
   元に戻し、衝突ファイルと理由をユーザーに報告する。
 
@@ -108,7 +139,16 @@ git status --short
 git log --oneline -5
 git log --oneline upstream/main..HEAD          # 独自コミットが残っていること
 git diff --stat upstream/main...HEAD           # 独自差分の確認
+python3 scripts/fork/apply-brand.py --check
+python3 scripts/fork/apply-locales.py --check
+python3 scripts/fork/apply-metadata.py --check
+python3 scripts/fork/apply-site.py --check
 ```
+
+- すべての `.xcstrings` / `.plist` / `.storekit` が JSON/plist として妥当か検証する。
+- 変更ファイルに CRLF が混入していないこと（全テキストは LF）を確認する。
+- 上流名・上流ドメイン・上流 Bundle ID がユーザー向け表示や設定に残っていないか確認する
+  （`GlassEngine.swift` の拒否リストやテスト・ライセンス文書の帰属表記は意図的に残る）。
 
 - macOS/Xcode がある環境なら可能な範囲でビルド・テストを実行する
   （Swift の変更がなければ JSON 検証や YAML 検証だけでもよい）。
@@ -121,9 +161,25 @@ git diff --stat upstream/main...HEAD           # 独自差分の確認
 
 ## 独自変更の一覧（2026-12 時点の目安）
 
+- `fork/brand.json`: フォーク名・Bundle/App Group/StoreKit ID・URL・上流トークン定義
+- `fork/ja_overrides.json` / `fork/extra_strings.json`: 日本語訳とフォーク専用文字列
+- `fork/metadata.json`: App Store メタデータ（全ロケール、フォーク独自文面）
+- `fork/docs/`: フォーク独自の公開ページ（`docs/` に同期）
+- `scripts/fork/apply-brand.py`: ブランド・ID・上流メール/URL・孤立キーの置換/削除
+- `scripts/fork/apply-locales.py`: 日本語訳・追加キーの適用と検証
+- `scripts/fork/apply-metadata.py`: `fastlane/metadata/` の上書きと不要 .txt 削除
+- `scripts/fork/apply-site.py`: `docs/` のフォーク化、上流 `web/`・`linkedin-*.md` 削除
+- `scripts/fork/generate-appicon.py`: フォーク独自アイコン（AppIcon 3 種 + mac サイズ + docs/icon.png）
+- `scripts/fork/sync-upstream.sh`: fetch → merge → 再適用の補助スクリプト
+- `Rclone GUI/Core/ForkConfig.swift` / `RcloneFileProvider/ForkConfig.swift`: `freeUnlocked = true`、フォーク名・URL
+- `Rclone GUI/Views/Settings/ContactSupportView.swift`: 上流個人メールを GitHub Issues に置換
+- `Rclone GUITests/ForkConfigTests.swift`: フォーク設定の単体テスト
 - `.github/workflows/build-ipa.yml`（新規：未署名 IPA ビルド）
 - `.github/workflows/ios.yml`（修正：ランナー・ビルド調整）
-- 今後追加予定：日本語化、課金要素の無効化
+- `README.md` / `NOTICE.md` / `CONTRIBUTING.md` / `TRANSPARENCY.md` / `TRADEMARKS.md`: フォーク帰属・商標・方針
+- **注意**: 上流が変更した `fastlane/Fastfile` 等の内部スキーム名 `Rclone GUI` や
+  上流コードのコメントは意図的に残す。`ForkConfig` による上流 Swift の変更箇所は
+  最小限（ゲート bypass・表示切替・サポート画面）に留める。
 
 ## よく使うコマンド早見表
 
@@ -133,4 +189,9 @@ git log --oneline main..upstream/main   # 本家に追加されたコミット
 git merge --no-edit upstream/main       # 本家を取り込む（推奨）
 git rebase upstream/main                # 履歴を一直線に載せ替える（要確認）
 git merge --abort                       # コンフリクト時に元へ戻す
+scripts/fork/sync-upstream.sh           # fetch + merge + フォーク変更の再適用
+python3 scripts/fork/apply-brand.py --check    # 再適用漏れの確認
+python3 scripts/fork/apply-locales.py --check
+python3 scripts/fork/apply-metadata.py --check
+python3 scripts/fork/apply-site.py --check
 ```

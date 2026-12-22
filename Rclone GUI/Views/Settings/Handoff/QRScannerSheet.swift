@@ -64,7 +64,7 @@ struct QRScannerSheet: View {
                 .foregroundStyle(.orange)
             Text("Accès à la caméra refusé")
                 .font(.title3.weight(.semibold))
-            Text("Pour scanner un QR Handoff, autorise l'accès à la caméra dans Réglages → Rclone GUI → Caméra. Tu peux aussi coller le payload manuellement.")
+            Text("Pour scanner un QR Handoff, autorise l'accès à la caméra dans Réglages → Tsubame Cloud → Caméra. Tu peux aussi coller le payload manuellement.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -135,7 +135,7 @@ final class QRScannerViewController: UIViewController, AVCaptureMetadataOutputOb
 
     private let session = AVCaptureSession()
     private var previewLayer: AVCaptureVideoPreviewLayer?
-    private let sessionQueue = DispatchQueue(label: "com.rougetet.rclone-gui.qr-scan")
+    private let sessionQueue = DispatchQueue(label: "com.nemuinyo.tsubame-cloud.qr-scan")
     private var hasReported = false
 
     override func viewDidLoad() {

@@ -1,23 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rclone.rougetet.com/</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://nemuinyo.github.io/rclone-gui-ios-/</loc>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rclone.rougetet.com/forum.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <loc>https://nemuinyo.github.io/rclone-gui-ios-/privacy.html</loc>
+    <changefreq>quarterly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://rclone.rougetet.com/privacy.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://rclone.rougetet.com/transparency.html</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nemuinyo.github.io/rclone-gui-ios-/transparency.html</loc>
+    <changefreq>quarterly</changefreq>
     <priority>0.5</priority>
   </url>
 </urlset>

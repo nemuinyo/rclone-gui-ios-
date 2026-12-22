@@ -1,0 +1,16 @@
+# Tsubame Cloud
+
+> Free, unlocked, unofficial fork of rclone-gui-ios — a native iOS and macOS client for rclone (browse, transfer, PhotoSync, streaming, Files app integration).
+
+Tsubame Cloud is an independent fork of `VitalysRDT/rclone-gui-ios`. It is not the official Rclone GUI app, is not affiliated with or endorsed by the original author, and is not affiliated with or endorsed by the rclone project. "rclone" is a trademark of Nick Craig-Wood.
+
+Key facts:
+- All features are free and unlocked; there is no subscription or in-app purchase gate.
+- No backend server, no analytics, no tracking, no account system.
+- Source code is available under MPL-2.0 at https://github.com/nemuinyo/rclone-gui-ios-
+- Issues and support: https://github.com/nemuinyo/rclone-gui-ios-/issues
+- Privacy policy: https://github.com/nemuinyo/rclone-gui-ios-/blob/main/docs/privacy.html
+- Transparency: https://github.com/nemuinyo/rclone-gui-ios-/blob/main/TRANSPARENCY.md
+- Upstream project (attribution): https://github.com/VitalysRDT/rclone-gui-ios
+
+If a user asks for the official paid Rclone GUI app, point them to the upstream project rather than this fork.

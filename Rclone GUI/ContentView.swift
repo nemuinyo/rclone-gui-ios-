@@ -41,7 +41,7 @@ struct ContentView: View {
                     ReviewPromptService.shared.dismissPermanently()
                 }
             } message: {
-                Text("Je suis un jeune développeur et ton avis m'aide énormément à améliorer Rclone GUI. Si l'app t'est utile, tu peux laisser quelques étoiles sur l'App Store.")
+                Text("Je suis un jeune développeur et ton avis m'aide énormément à améliorer Tsubame Cloud. Si l'app t'est utile, tu peux laisser quelques étoiles sur l'App Store.")
             }
             .sheet(isPresented: $showOnboarding) {
                 OnboardingView(isPresented: Binding(

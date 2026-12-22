@@ -79,7 +79,7 @@ struct HomeView: View {
     }
 
     private var heroTitle: String {
-        if !hasConfig { return String(localized: "Configure Rclone GUI") }
+        if !hasConfig { return String(localized: "Configure Tsubame Cloud") }
         if isMockEngine { return String(localized: "Mode démo actif") }
         if !activeTransfers.isEmpty { return String(localized: "Transferts en cours") }
         return String(localized: "Tout est prêt")

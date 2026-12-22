@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tsubame Cloud — Transparence réseau</title>
+<meta name="description" content="Tsubame Cloud ne contacte aucun serveur maison : vérifiez-le dans le code et via le moniteur Glass Engine."/>
+<meta name="theme-color" content="#1E1B4B"/>
+<link rel="icon" href="icon.png"/>
+<style>
+  :root{--bg:#0f1024;--panel:#181a38;--ink:#f5f3ff;--muted:#b9b6d6;--accent:#f4a261;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+  .brand img{width:44px;height:44px;border-radius:11px}
+  nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  a{color:var(--accent)}
+  h1{font-size:clamp(28px,5vw,40px);margin:34px 0 4px}
+  h2{font-size:21px;margin:34px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+  p,li{color:#e7e4f7}
+  .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+  th{background:rgba(244,162,97,.10)}
+  code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:13.5px}
+  footer{margin:48px 0 34px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="icon.png" alt="Tsubame Cloud"/>Tsubame Cloud</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="privacy.html">Confidentialité</a>
+    <a href="transparency.html">Transparence</a>
+    <a href="https://github.com/nemuinyo/rclone-gui-ios-">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>Transparence — zéro appel maison</h1>
+  <p class="muted">Le fork Tsubame Cloud conserve le moteur de transparence « Glass Engine » du projet amont et supprime toute dépendance de licence ou d’abonnement.</p>
+
+  <h2>Ce que l’application contacte</h2>
+  <table>
+    <tr><th>Destination</th><th>Pourquoi</th></tr>
+    <tr><td>Vos remotes cloud configurés (S3, Drive, B2, SFTP…)</td><td>Fonction principale via rclone ; connexions TLS.</td></tr>
+    <tr><td>Points d’authentification OAuth des fournisseurs choisis</td><td>Ajout ou réautorisation d’un remote, sans broker.</td></tr>
+    <tr><td>Services Apple (iCloud, StoreKit système le cas échéant)</td><td>Fonctions système ; aucun achat ni abonnement n’est requis par le fork.</td></tr>
+    <tr><td><code>127.0.0.1</code></td><td>Pont local loopback pour diffuser les fichiers déchiffrés au lecteur ; ne quitte pas l’appareil.</td></tr>
+  </table>
+  <p><strong>Absents :</strong> aucun SDK d’analytique ou de publicité, aucun serveur dorsal, aucun serveur de licence, aucun appel à un domaine de l’éditeur. Le fork fonctionne entièrement en mode gratuit et déverrouillé.</p>
+
+  <h2>Vérifier par soi-même</h2>
+  <ul>
+    <li>Inspectez le code source sur <a href="https://github.com/nemuinyo/rclone-gui-ios-">GitHub</a> (MPL-2.0).</li>
+    <li>Dans l’app : Réglages → Transparence (Glass Engine) montre les hôtes autorisés et classe tout hôte inconnu en « maison ».</li>
+    <li>Placez un proxy (mitmproxy, Proxyman, Charles) : seuls vos remotes, les fournisseurs OAuth, Apple et la boucle locale doivent apparaître.</li>
+  </ul>
+
+  <h2>Documentation technique</h2>
+  <p>Voir <a href="https://github.com/nemuinyo/rclone-gui-ios-/blob/main/TRANSPARENCY.md">TRANSPARENCY.md</a> dans le dépôt, ainsi que les scripts de vérification dans <code>scripts/</code>.</p>
+</main>
+<footer><div class="wrap">Tsubame Cloud est un fork non officiel, non affilié au projet rclone ni au projet rclone-gui-ios d’origine.</div></footer>
+</body>
+</html>

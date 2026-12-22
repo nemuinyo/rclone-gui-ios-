@@ -1,408 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Rclone GUI for iPhone, iPad &amp; Mac — rclone client iOS app</title>
-<meta name="description" content="Rclone GUI is the native iOS &amp; Mac app for rclone — browse and sync 80+ cloud services (S3, Google Drive, Dropbox, SFTP, B2, R2) with rclone crypt encryption, right inside Files. Free trial, then €29.99 lifetime or from €2.99/month. Open source."/>
-<meta name="keywords" content="rclone iOS, rclone iPhone, rclone app, rclone GUI, rclone Mac, rclone client, cloud storage iOS, S3 iOS, rclone crypt, FileProvider"/>
-<link rel="canonical" href="https://rclone.rougetet.com/"/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://rclone.rougetet.com/"/>
-<meta property="og:title" content="Rclone GUI — Native rclone client for iPhone, iPad &amp; Mac"/>
-<meta property="og:description" content="Browse and sync 80+ cloud services with rclone crypt encryption, directly inside Files. Native iOS &amp; Mac app. Free 1-month trial."/>
-<meta property="og:image" content="https://rclone.rougetet.com/icon.png"/>
-<meta property="og:site_name" content="Rclone GUI"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Rclone GUI — Native rclone client for iPhone, iPad &amp; Mac"/>
-<meta name="twitter:description" content="Browse and sync 80+ cloud services with rclone crypt encryption, directly inside Files."/>
-<meta name="twitter:image" content="https://rclone.rougetet.com/icon.png"/>
-<meta name="theme-color" content="#7C3AED"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tsubame Cloud — client rclone libre (fork non officiel)</title>
+<meta name="description" content="Tsubame Cloud est un fork libre, gratuit et déverrouillé du client rclone pour iOS et macOS. Non affilié au projet rclone ni au projet d’origine."/>
+<meta name="theme-color" content="#1E1B4B"/>
 <link rel="icon" href="icon.png"/>
-<link rel="apple-touch-icon" href="icon.png"/>
-<link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Rclone GUI",
-  "description": "Native iOS and Mac client for rclone — browse, transfer and sync files across 80+ cloud storage services (S3, Google Drive, Dropbox, SFTP, Backblaze B2, Cloudflare R2) with rclone crypt end-to-end encryption. Integrates with Files.app via FileProvider.",
-  "url": "https://rclone.rougetet.com",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "iOS 17, iPadOS 17, macOS 14",
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "EUR",
-    "lowPrice": "2.99",
-    "highPrice": "29.99",
-    "offerCount": 3,
-    "description": "Free trial, then €29.99 lifetime (one-time) or subscription from €2.99/month. Open source — you can also build it for free.",
-    "offers": [
-      { "@type": "Offer", "name": "Lifetime", "price": "29.99", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Yearly", "price": "11.99", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Monthly", "price": "2.99", "priceCurrency": "EUR" }
-    ]
-  },
-  "downloadUrl": "https://apps.apple.com/app/id6770088773",
-  "softwareVersion": "2.1.2",
-  "author": {
-    "@type": "Person",
-    "name": "Vitalys Rougetet"
-  },
-  "featureList": [
-    "80+ cloud storage backends via rclone engine",
-    "rclone crypt support with on-the-fly decryption",
-    "Files.app integration via FileProvider",
-    "Encrypted rclone config (ChaChaPoly, Keychain)",
-    "Photo library backup (PhotoSync)",
-    "Audio and video streaming from remote files",
-    "Built-in multi-format video player (MP4, MKV, AVI, WebM, TS) with subtitles and audio tracks",
-    "Media gallery with grid view and photo/video thumbnails",
-    "Option to exclude app data from iCloud backups",
-    "Import credential files (SSH keys, certificates, service-account JSON) for backends that require them",
-    "No backend server, no data collection"
-  ],
-  "screenshot": "https://rclone.rougetet.com/icon.png"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is Rclone GUI free?",
-      "acceptedAnswer": { "@type": "Answer", "text": "There is a free trial. After that you can buy it once for €29.99 (lifetime, iPhone + iPad + Mac) or subscribe from €2.99/month (€11.99/year). It is also open source, so you can build it yourself for free." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I get a discount?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Students, unemployed people or anyone on a tight budget can ask the developer for a discount code based on what they can afford — no proof required." }
-    },
-    {
-      "@type": "Question",
-      "name": "Which cloud services does it support?",
-      "acceptedAnswer": { "@type": "Answer", "text": "80+ backends through the rclone engine, including Amazon S3, Cloudflare R2, Google Drive, Dropbox, OneDrive, Backblaze B2, SFTP, WebDAV, Storj and Wasabi." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is it open source?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, Rclone GUI is open source (MPL-2.0) and auditable on GitHub. There is no backend server and no analytics or trackers." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it support rclone crypt encryption?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. rclone crypt is supported natively with on-the-fly filename decryption (AES-256 + NaCl secretbox). Your encryption keys never leave the device." }
-    },
-    {
-      "@type": "Question",
-      "name": "Which video formats can I play?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Since version 1.5 there is a built-in multi-format video player. It plays MP4, MOV and M4V plus MKV, AVI, WebM, TS and more through a hybrid engine, with embedded and sidecar subtitles and multiple audio tracks. You can also open videos in an external app such as Infuse or VLC." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a media gallery for photos and videos?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Version 1.5 adds a grid gallery with thumbnails for your photos and videos. You can switch between list and grid in any folder or turn on a media-only view, with Wi-Fi-only thumbnail generation by default." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it work on Mac and iPad?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Rclone GUI runs on iPhone, iPad and Mac (native Apple Silicon app since version 1.2). The one-time lifetime purchase covers all three platforms." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I connect a backend that requires a key file?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Since version 1.6 you can import the file directly. When a backend needs a file to authenticate (an SSH private key, a known_hosts file, a Google service-account JSON, a TLS certificate or a PEM key), an Import a file button opens the Files app so you can pick it — no need to type a filesystem path, which isn't possible on iOS. The imported credential is copied securely on-device and never sent anywhere else." }
-    }
-  ]
-}
-</script>
 <style>
-  :root{
-    --accent:#7C3AED; --accent-deep:#5B21B6; --accent-soft:rgba(124,58,237,.12);
-    --ink:#0B0820; --muted:#6B6580; --line:rgba(11,8,32,.10);
-    --bg:#FBFAFF;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.5;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  /* nav */
-  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);
-    background:rgba(251,250,255,.78);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:14px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
-  .brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-  .nav-sp{flex:1}
-  .nav a.ghost,.lang button{font-size:14px;font-weight:600;color:var(--muted)}
-  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-  .lang button{border:none;background:transparent;padding:6px 12px;cursor:pointer}
-  .lang button.on{background:var(--accent);color:#fff}
-  /* hero */
-  .hero{position:relative;overflow:hidden;text-align:center;padding:64px 0 28px}
-  .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;z-index:0;
-    background:radial-gradient(60% 80% at 50% 0%, rgba(124,58,237,.20), transparent 70%)}
-  .hero>*{position:relative;z-index:1}
-  .hero .icon{width:108px;height:108px;border-radius:25px;box-shadow:0 18px 50px rgba(124,58,237,.35);}
-  .pill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 15px;border-radius:999px;
-    background:#fff;border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.3px;
-    box-shadow:0 6px 20px rgba(124,58,237,.18)}
-  h1.title{font-size:clamp(40px,7vw,72px);font-weight:800;letter-spacing:-2px;line-height:1.02;margin:18px 0 0}
-  .hero p.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:620px;margin:18px auto 0;font-weight:500}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;font-weight:700;
-    border-radius:15px;padding:14px 22px;font-size:16px;transition:transform .12s ease, box-shadow .12s ease}
-  .btn:active{transform:translateY(1px)}
-  .btn-violet{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;
-    box-shadow:0 12px 28px rgba(124,58,237,.40)}
-  .btn-violet:hover{box-shadow:0 16px 36px rgba(124,58,237,.5)}
-  .appstore{display:inline-flex;align-items:center;gap:11px;background:#000;color:#fff;border-radius:15px;
-    padding:11px 20px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
-  .appstore svg{width:26px;height:26px}
-  .appstore .l1{font-size:11px;opacity:.85;line-height:1;margin-bottom:2px}
-  .appstore .l2{font-size:19px;font-weight:600;line-height:1}
-  .trust{margin-top:20px;color:var(--muted);font-size:13.5px;font-weight:600;
-    display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-  .trust span{display:inline-flex;align-items:center;gap:6px}
-  .trust b{color:var(--accent)}
-  /* gallery */
-  section{padding:54px 0}
-  .eyebrow{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-align:center}
-  h2.sec{font-size:clamp(28px,4.4vw,40px);font-weight:800;letter-spacing:-1px;text-align:center;margin:8px 0 0}
-  .sec-sub{text-align:center;color:var(--muted);max-width:560px;margin:12px auto 0;font-weight:500}
-  .gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:34px 22px 14px;margin:0 -22px;-webkit-overflow-scrolling:touch}
-  .gallery::-webkit-scrollbar{height:0}
-  .panel{scroll-snap-align:center;flex:0 0 auto;width:320px;border-radius:30px;overflow:hidden;
-    position:relative;padding:30px 22px 0;display:flex;flex-direction:column;align-items:center;
-    box-shadow:0 20px 50px rgba(11,8,32,.12)}
-  .panel .kick{font-size:11px;font-weight:800;letter-spacing:.8px;opacity:.8}
-  .panel h3{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.06;margin:8px 0 0;text-align:center}
-  .panel .psub{font-size:13.5px;font-weight:500;margin:9px 0 0;text-align:center;opacity:.72;min-height:38px}
-  .panel .stage{margin-top:18px;margin-bottom:-40px}
-  /* phone */
-  .phone{background:#0b0820;border-radius:42px;padding:7px;position:relative;
-    box-shadow:0 26px 50px rgba(11,8,32,.28), inset 0 0 0 2px rgba(255,255,255,.07)}
-  .phone-screen{border-radius:36px;overflow:hidden;background:#fff;position:relative}
-  .phone-island{position:absolute;top:14px;left:50%;transform:translateX(-50%);
-    width:88px;height:19px;background:#000;border-radius:12px;z-index:8}
-  /* features */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;
-    box-shadow:0 8px 26px rgba(11,8,32,.05)}
-  .card .ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff}
-  .card h4{font-size:18px;font-weight:700;margin:16px 0 0;letter-spacing:-.3px}
-  .card p{color:var(--muted);font-size:14.5px;margin:7px 0 0;font-weight:500}
-  /* free month */
-  .free{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;
-    border-radius:32px;padding:48px 30px;text-align:center;position:relative;overflow:hidden;
-    box-shadow:0 30px 70px rgba(124,58,237,.45)}
-  .free::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;
-    background:rgba(255,255,255,.10)}
-  .free>*{position:relative;z-index:1}
-  .free .gift{font-size:46px}
-  .free h2{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-1px;margin:6px 0 0}
-  .free p.lede{font-size:17px;opacity:.92;max-width:520px;margin:14px auto 0;font-weight:500}
-  .claimbox{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);
-    border-radius:22px;padding:26px;max-width:480px;margin:28px auto 0}
-  .btn-light{background:#fff;color:var(--accent-deep)}
-  .btn-light:hover{box-shadow:0 14px 30px rgba(0,0,0,.18)}
-  .btn-big{font-size:18px;padding:17px 30px;width:100%;justify-content:center}
-  .field{width:100%;padding:14px 16px;border-radius:13px;border:1px solid rgba(255,255,255,.55);
-    background:rgba(255,255,255,.96);color:#1a1233;font-size:16px;font-weight:600;outline:none;font-family:inherit}
-  .field::placeholder{color:#9a93ad;font-weight:500}
-  .optin{display:flex;align-items:flex-start;gap:9px;text-align:left;margin:14px 2px;font-size:13.5px;opacity:.96;cursor:pointer}
-  .optin input{margin-top:1px;width:18px;height:18px;accent-color:#fff;flex:0 0 auto}
-  .optin span{line-height:1.35}
-  .code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:24px;font-weight:700;letter-spacing:2px;
-    background:rgba(0,0,0,.18);border-radius:14px;padding:16px;word-break:break-all;border:1px dashed rgba(255,255,255,.4)}
-  .mini{font-size:12.5px;opacity:.8;margin-top:14px}
-  .row2{display:flex;gap:10px;margin-top:14px}
-  .row2 .btn{flex:1}
-  .spinner{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;
-    display:inline-block;animation:spin .7s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;text-align:left}
-  .step{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
-  .step .n{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--accent-deep);font-weight:800;
-    display:flex;align-items:center;justify-content:center;font-size:15px}
-  .step h5{margin:12px 0 0;font-size:15.5px;font-weight:700}
-  .step p{margin:5px 0 0;font-size:13px;opacity:.85}
-  /* footer */
-  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px;margin-top:30px}
-  .foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-  .foot a{font-weight:600}
-  .foot a:hover{color:var(--accent)}
-  .legal{margin-top:18px;font-size:12.5px;opacity:.8;max-width:760px}
-  /* hero pricing line */
-  .hero .priceline{margin-top:16px;color:var(--muted);font-size:14.5px;font-weight:600}
-  .hero .priceline b{color:var(--ink)}
-  .hero .priceline .freetag{color:var(--accent);font-weight:700}
-  .hero .alt{margin-top:10px;font-size:13px;color:var(--muted);font-weight:600}
-  .hero .alt a{color:var(--accent);font-weight:700}
-  /* pricing */
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;align-items:stretch}
-  .plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 24px 26px;position:relative;
-    display:flex;flex-direction:column;box-shadow:0 8px 26px rgba(11,8,32,.05)}
-  .plan.featured{border:2px solid var(--accent);box-shadow:0 18px 46px rgba(124,58,237,.20)}
-  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;
-    font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 13px;border-radius:999px;white-space:nowrap;
-    box-shadow:0 6px 16px rgba(124,58,237,.35)}
-  .plan .pname{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-  .plan .pprice{font-size:40px;font-weight:800;letter-spacing:-1.5px;margin:8px 0 0}
-  .plan .pper{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
-  .plan ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;flex:1}
-  .plan li{display:flex;gap:9px;font-size:14.5px;font-weight:500;align-items:flex-start;line-height:1.35}
-  .plan li svg{flex:0 0 auto;margin-top:2px;color:#34C759}
-  .plan.featured li svg{color:var(--accent)}
-  .pricing-note{text-align:center;color:var(--muted);font-size:14px;margin:26px auto 0;font-weight:500;max-width:620px;line-height:1.5}
-  .pricing-note a{color:var(--accent);font-weight:700}
-  .pricing-note .solid{display:block;margin-top:10px}
-  /* versions / changelog */
-  .versions{max-width:760px;margin:38px auto 0;display:flex;flex-direction:column;gap:16px}
-  .ver{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;
-    box-shadow:0 8px 26px rgba(11,8,32,.05);position:relative}
-  .ver.current{border:2px solid var(--accent);box-shadow:0 18px 46px rgba(124,58,237,.18)}
-  .ver-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .ver-num{font-size:22px;font-weight:800;letter-spacing:-.5px}
-  .ver-date{font-size:13px;color:var(--muted);font-weight:600}
-  .ver-tag{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;font-weight:800;
-    letter-spacing:.5px;padding:4px 10px;border-radius:999px}
-  .ver-list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
-  .ver-list li{display:flex;gap:10px;font-size:14.5px;font-weight:500;line-height:1.4;align-items:flex-start}
-  .ver-list li svg{flex:0 0 auto;margin-top:2px;color:var(--accent)}
-  .ver-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;
-    max-width:760px;width:100%;padding:13px 20px;border:1px solid var(--line);border-radius:14px;
-    background:#fff;color:var(--accent-deep);font-size:14px;font-weight:700;cursor:pointer;
-    box-shadow:0 8px 26px rgba(11,8,32,.05);transition:box-shadow .2s ease,border-color .2s ease}
-  .ver-toggle:hover{border-color:var(--accent);box-shadow:0 12px 30px rgba(124,58,237,.16)}
-  .ver-toggle svg{color:var(--accent)}
-  /* pre-release */
-  #prerelease{padding-top:6px}
-  .pr-card{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:32px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-radius:28px;
-    padding:36px 40px;box-shadow:0 24px 60px rgba(124,58,237,.35);align-items:center}
-  .pr-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:1px;
-    background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px}
-  .pr-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);
-    animation:prpulse 2s infinite}
-  @keyframes prpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  .pr-title{font-size:30px;font-weight:800;letter-spacing:-1px;margin:14px 0 0;line-height:1.1}
-  .pr-when{font-weight:700;opacity:.85;font-size:19px}
-  .pr-sub{margin:9px 0 0;font-size:15px;line-height:1.5;opacity:.93}
-  .pr-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:9px}
-  .pr-list li{display:flex;gap:9px;font-size:14px;line-height:1.4;align-items:flex-start;font-weight:500}
-  .pr-list li svg{flex:0 0 auto;margin-top:1px;color:#fff;opacity:.95}
-  .pr-right{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:26px 24px;text-align:center}
-  .pr-price{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
-  .pr-amount{font-size:42px;font-weight:800;letter-spacing:-1.5px;line-height:1}
-  .pr-once{font-size:13px;opacity:.85;margin-top:5px;font-weight:600}
-  .pr-btn{width:100%;justify-content:center;background:#fff;color:var(--accent-deep)}
-  .pr-btn:hover{box-shadow:0 14px 30px rgba(0,0,0,.25)}
-  .pr-note{margin:13px 0 0;font-size:12px;opacity:.85;line-height:1.45}
-  @media(max-width:760px){.pr-card{grid-template-columns:1fr;padding:28px 22px;gap:22px}}
-  /* faq */
-  .faq{max-width:760px;margin:38px auto 0;display:flex;flex-direction:column;gap:12px}
-  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2px 20px;
-    box-shadow:0 8px 26px rgba(11,8,32,.05)}
-  .faq-item summary{cursor:pointer;list-style:none;padding:16px 0;font-size:16.5px;font-weight:700;
-    display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";font-size:24px;font-weight:300;color:var(--accent);line-height:1}
-  .faq-item[open] summary::after{content:"\2212"}
-  .faq-item p{margin:0 0 18px;color:var(--muted);font-size:15px;font-weight:500;line-height:1.55}
-  .faq-item p a{color:var(--accent);font-weight:700}
-  /* roadmap */
-  .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;align-items:start}
-  .rm-col{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 8px;
-    box-shadow:0 8px 26px rgba(11,8,32,.05);border-top:4px solid var(--accent)}
-  .rm-short{border-top-color:#34C759}
-  .rm-mid{border-top-color:#1A73E8}
-  .rm-long{border-top-color:var(--accent)}
-  .rm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-  .rm-label{font-size:18px;font-weight:800;letter-spacing:-.3px}
-  .rm-tag{font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 9px;border-radius:999px;
-    background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap}
-  .rm-short .rm-tag{background:rgba(52,199,89,.16);color:#1f8f4a}
-  .rm-mid .rm-tag{background:rgba(26,115,232,.14);color:#0e5fae}
-  .rm-items{display:flex;flex-direction:column}
-  .rm-item{padding:12px 0;border-bottom:1px solid var(--line)}
-  .rm-item:last-child{border-bottom:none}
-  .rm-item-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .rm-item h5{margin:0;font-size:15px;font-weight:700;letter-spacing:-.2px}
-  .rm-when{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--accent-deep);
-    background:var(--accent-soft);padding:2px 7px;border-radius:999px;white-space:nowrap}
-  .rm-item p{margin:4px 0 0;font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.45}
-  .rm-bet{display:flex;gap:12px;align-items:flex-start;margin:26px auto 0;max-width:820px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-radius:18px;
-    padding:18px 22px;font-size:15px;line-height:1.5;box-shadow:0 16px 40px rgba(124,58,237,.30)}
-  .rm-bet svg{flex:0 0 auto;margin-top:2px}
-  .rm-note{text-align:center;color:var(--muted);font-size:13px;font-weight:500;margin:18px auto 0;max-width:620px}
-  @media(max-width:760px){.roadmap{grid-template-columns:1fr}}
-  /* live Trello board */
-  .tb{margin:30px auto 0;max-width:1040px}
-  .tb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .tb-live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;
-    letter-spacing:.3px;color:var(--accent-deep);text-transform:uppercase}
-  .tb-dot{width:8px;height:8px;border-radius:50%;background:#34C759;box-shadow:0 0 0 0 rgba(52,199,89,.6);
-    animation:tbpulse 2s infinite}
-  @keyframes tbpulse{0%{box-shadow:0 0 0 0 rgba(52,199,89,.5)}70%{box-shadow:0 0 0 7px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
-  .tb-sub{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-weight:500;max-width:560px}
-  .tb-open{font-size:14px;padding:11px 18px;flex:0 0 auto}
-  .tb-msg{margin:16px 0 0;color:var(--muted);font-size:13.5px;font-weight:500}
-  .tb-msg a{color:var(--accent-deep);font-weight:700}
-  .tb-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;align-items:start}
-  .tb-col{background:#F3F1FA;border:1px solid var(--line);border-radius:16px;padding:14px 12px}
-  .tb-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
-    font-size:13px;font-weight:800;letter-spacing:-.1px;color:var(--ink);padding:2px 4px 12px}
-  .tb-count{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent-deep);
-    background:var(--accent-soft);padding:2px 8px;border-radius:999px}
-  .tb-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
-    margin-bottom:9px;box-shadow:0 2px 8px rgba(11,8,32,.04)}
-  .tb-card:last-child{margin-bottom:0}
-  .tb-labels{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
-  .tb-lab{font-size:10px;font-weight:800;letter-spacing:.2px;color:#fff;padding:2px 8px;
-    border-radius:999px;line-height:1.5}
-  .tb-name{font-size:14px;font-weight:700;letter-spacing:-.2px;color:var(--ink);line-height:1.35}
-  .tb-due{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11.5px;
-    font-weight:700;color:var(--muted)}
-  @media(max-width:760px){
-    .tb-board{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
-      overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-      margin-left:-20px;margin-right:-20px;padding:0 20px 6px}
-    .tb-col{scroll-snap-align:start}
-  }
-  /* new badge on gallery panels */
-  .panel .newtag{position:absolute;top:16px;right:16px;background:var(--accent);color:#fff;font-size:10px;
-    font-weight:800;letter-spacing:.5px;padding:4px 9px;border-radius:999px;z-index:3;
-    box-shadow:0 6px 16px rgba(124,58,237,.4)}
-  /* nav links */
-  .navlink{margin-right:4px}
-  @media(max-width:680px){.navlink{display:none}}
-  /* a11y */
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-  @media(prefers-reduced-motion:reduce){
-    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}
-    html{scroll-behavior:auto}
-  }
-  @media(max-width:760px){
-    .grid,.steps,.pricing-grid{grid-template-columns:1fr}
-    .hero{padding-top:44px}
-  }
+  :root{--bg:#0f1024;--panel:#181a38;--ink:#f5f3ff;--muted:#b9b6d6;--accent:#f4a261;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+  .brand img{width:44px;height:44px;border-radius:11px}
+  nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  a{color:var(--accent)}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.12;letter-spacing:-.02em;margin:40px 0 12px}
+  h2{font-size:22px;margin:38px 0 10px}
+  p,li{color:#e7e4f7}
+  .muted{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+  .pill{display:inline-block;background:rgba(244,162,97,.16);color:var(--accent);border:1px solid rgba(244,162,97,.35);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+  footer{margin:48px 0 34px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<header><div class="wrap">
+  <div class="brand"><img src="icon.png" alt="Tsubame Cloud"/>Tsubame Cloud</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="privacy.html">Confidentialité</a>
+    <a href="transparency.html">Transparence</a>
+    <a href="https://github.com/nemuinyo/rclone-gui-ios-">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <span class="pill">Fork non officiel · gratuit et déverrouillé</span>
+  <h1>Un client rclone libre pour iOS et macOS</h1>
+  <p class="muted">Tsubame Cloud est un fork indépendant et gratuit du client iOS/macOS rclone-gui-ios. Toutes les fonctions sont déverrouillées, sans abonnement ni achat intégré.</p>
 
-<script src="lib/react.production.min.js"></script>
-<script src="lib/react-dom.production.min.js"></script>
-<script src="app.js"></script>
+  <div class="card">
+    <h2>Fonctions</h2>
+    <ul>
+      <li>Parcourir, transférer et sauvegarder des fichiers sur 70+ backends rclone (S3, R2, B2, Drive, Dropbox, OneDrive, WebDAV, SFTP…).</li>
+      <li>Intégration FileProvider dans l’app Fichiers iOS.</li>
+      <li>Configuration rclone chiffrée au repos sur l’appareil, clé dans le trousseau.</li>
+      <li>PhotoSync, lecture audio/vidéo et streaming via un serveur local loopback.</li>
+      <li>Localisation japonaise complète, en plus du français et de l’anglais.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Vie privée et transparence</h2>
+    <p>Aucun serveur dorsal, aucune analytique, aucun compte. Consultez la <a href="privacy.html">politique de confidentialité</a> et la page <a href="transparency.html">transparence</a>.</p>
+  </div>
+
+  <h2>Code source et licence</h2>
+  <p>Le code est publié sous licence MPL-2.0 sur <a href="https://github.com/nemuinyo/rclone-gui-ios-">github.com/nemuinyo/rclone-gui-ios-</a>. Ce fork est basé sur le projet amont <a href="https://github.com/VitalysRDT/rclone-gui-ios">VitalysRDT/rclone-gui-ios</a>.</p>
+  <p class="muted">Tsubame Cloud n’est ni affilié ni approuvé par le projet rclone, son auteur, ni l’auteur du projet d’origine. « rclone » est une marque de Nick Craig-Wood.</p>
+</main>
+<footer><div class="wrap">© 2026 nemuinyo · Fork non officiel de rclone-gui-ios (MPL-2.0).</div></footer>
 </body>
 </html>

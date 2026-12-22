@@ -499,7 +499,7 @@ enum BackendOverrides {
             setupSteps: [
                 "Ouvre Dropbox App Console.",
                 "« Create app » → choisis « Scoped access » + « Full Dropbox ».",
-                "Donne un nom unique (ex : « rclonegui-vitalys »).",
+                "Donne un nom unique (ex : « tsubame-cloud-demo »).",
                 "Onglet « Permissions » → coche tous les scopes files.* et sharing.*. Sauvegarde.",
                 "Onglet « Settings » → section « OAuth 2 » → « Generated access token » → « Generate ».",
                 "Copie le token (commence par « sl. ») et colle-le ci-dessous.",
@@ -677,7 +677,7 @@ enum BackendOverrides {
             setupURL: URL(string: "https://app.put.io/settings/account/oauth/apps"),
             setupSteps: [
                 "Sur app.put.io → Settings → OAuth Apps.",
-                "« Create new app » → donne un nom (ex : « Rclone GUI »).",
+                "« Create new app » → donne un nom (ex : « Tsubame Cloud »).",
                 "Le panel affiche un OAuth token immédiatement.",
                 "Copie ce token et colle-le ci-dessous."
             ],
@@ -803,7 +803,7 @@ enum BackendOverrides {
             setupSteps: [
                 "Connecte-toi à Drime sur le web (app.drime.cloud).",
                 "Ouvre les Réglages du compte → onglet « Développeurs » (Developer).",
-                "Crée un token (API Access Token) et nomme-le, ex : « Rclone GUI ».",
+                "Crée un token (API Access Token) et nomme-le, ex : « Tsubame Cloud ».",
                 "Copie le token affiché.",
                 "Colle-le ci-dessous."
             ],

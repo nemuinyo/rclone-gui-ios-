@@ -27,7 +27,7 @@ struct FPRemoteEntry: Sendable, Hashable {
 actor RcloneProviderClient {
     static let shared = RcloneProviderClient()
 
-    private let masterKeyTag = "com.rougetet.rclone-gui.master-key"
+    private let masterKeyTag = "com.nemuinyo.tsubame-cloud.master-key"
     private var initialized = false
     private struct EmptyInput: Encodable {}
 
@@ -355,7 +355,7 @@ actor RcloneProviderClient {
         if let data = try fetchMasterKeyData(accessGroup: nil) {
             return data
         }
-        throw providerError("Cle Keychain rclone introuvable. Ouvrez Rclone GUI une fois, puis relancez Files.")
+        throw providerError("Cle Keychain rclone introuvable. Ouvrez Tsubame Cloud une fois, puis relancez Files.")
     }
 
     private func fetchMasterKeyData(accessGroup: String?) throws -> Data? {

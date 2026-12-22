@@ -25,7 +25,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-BID="com.rougetet.rclone-gui"
+BID="com.nemuinyo.tsubame-cloud"
 SCHEME="Rclone GUI"
 IPHONE_NAME="${IPHONE_NAME:-iPhone 17 Pro Max}"   # App Store iPhone 6.9" (1320x2868)
 IPAD_NAME="${IPAD_NAME:-iPad Pro 13-inch (M5)}"   # App Store iPad 13"    (2064x2752)

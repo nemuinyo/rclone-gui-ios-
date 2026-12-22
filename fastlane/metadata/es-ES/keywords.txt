@@ -1,1 +1,1 @@
-rclone,nube,crypt,cifrado,s3,backup,archivos,dropbox,onedrive,storj,filen,internxt,drime
+rclone,cloud,nube,almacenamiento,crypt,s3,copia,archivos,dropbox,onedrive,webdav

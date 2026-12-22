@@ -38,7 +38,7 @@ import FileProvider
 import CryptoKit
 
 public enum FileProviderBridge {
-    public static let appGroupIdentifier = "group.com.rougetet.rclone-gui"
+    public static let appGroupIdentifier = "group.com.nemuinyo.tsubame-cloud"
 
     /// Redacts a potentially-sensitive identifier (remote name, user path) before
     /// writing it to the App Group diagnostics log. Keeps a short prefix and a
@@ -227,6 +227,7 @@ public enum FileProviderBridge {
     /// NSFileProviderError.notAuthenticated sinon (Fichiers.app affiche
     /// alors un message demandant de réactiver l'accès dans l'app).
     public static func ensureSubscriptionActive() throws {
+        if ForkConfig.freeUnlocked { return }
         if let snapshot = readSubscriptionSnapshot(), snapshot.isUnlocked {
             return
         }
@@ -235,14 +236,14 @@ public enum FileProviderBridge {
             domain: NSFileProviderErrorDomain,
             code: NSFileProviderError.notAuthenticated.rawValue,
             userInfo: [
-                NSLocalizedDescriptionKey: "Abonnement Rclone GUI requis. Ouvrez l'app pour souscrire ou restaurer un achat."
+                NSLocalizedDescriptionKey: "Abonnement Tsubame Cloud requis. Ouvrez l'app pour souscrire ou restaurer un achat."
             ]
         )
     }
 
-    public static let notificationFetchRequest = "com.rougetet.rclone-gui.fp.fetch-request"
-    public static let notificationFetchReady = "com.rougetet.rclone-gui.fp.fetch-ready"
-    public static let notificationRefresh = "com.rougetet.rclone-gui.fp.refresh"
+    public static let notificationFetchRequest = "com.nemuinyo.tsubame-cloud.fp.fetch-request"
+    public static let notificationFetchReady = "com.nemuinyo.tsubame-cloud.fp.fetch-ready"
+    public static let notificationRefresh = "com.nemuinyo.tsubame-cloud.fp.refresh"
 
     /// Poste une notification Darwin cross-process (extension ↔ app principale).
     public static func postDarwinNotification(_ name: String) {
@@ -349,7 +350,7 @@ public enum FileProviderBridge {
                     throw NSError(
                         domain: NSFileProviderErrorDomain,
                         code: NSFileProviderError.serverUnreachable.rawValue,
-                        userInfo: [NSLocalizedDescriptionKey: "Téléchargement interrompu. Rouvrez Rclone GUI puis réessayez."]
+                        userInfo: [NSLocalizedDescriptionKey: "Téléchargement interrompu. Rouvrez Tsubame Cloud puis réessayez."]
                     )
                 }
             } else if !didSeeStatus, Date().timeIntervalSince(startedAt) > activationTimeout {
@@ -358,7 +359,7 @@ public enum FileProviderBridge {
                     domain: NSFileProviderErrorDomain,
                     code: NSFileProviderError.serverUnreachable.rawValue,
                     userInfo: [
-                        NSLocalizedDescriptionKey: "Lancez Rclone GUI puis réessayez (l'app n'est pas active).",
+                        NSLocalizedDescriptionKey: "Lancez Tsubame Cloud puis réessayez (l'app n'est pas active).",
                         Self.appInactiveErrorKey: true,
                     ]
                 )
@@ -371,7 +372,7 @@ public enum FileProviderBridge {
         throw NSError(
             domain: NSFileProviderErrorDomain,
             code: NSFileProviderError.serverUnreachable.rawValue,
-            userInfo: [NSLocalizedDescriptionKey: "Téléchargement trop long. Rouvrez Rclone GUI puis réessayez."]
+            userInfo: [NSLocalizedDescriptionKey: "Téléchargement trop long. Rouvrez Tsubame Cloud puis réessayez."]
         )
     }
 
@@ -433,7 +434,7 @@ public enum FileProviderBridge {
             }
         } catch {
             // Last-resort debug path. Avoid throwing from FileProvider callbacks.
-            NSLog("Rclone GUI FileProvider diagnostic write failed: %@", error.localizedDescription)
+            NSLog("Tsubame Cloud FileProvider diagnostic write failed: %@", error.localizedDescription)
         }
     }
 
@@ -502,7 +503,7 @@ public enum FileProviderBridge {
         throw NSError(
             domain: NSFileProviderErrorDomain,
             code: NSFileProviderError.serverUnreachable.rawValue,
-            userInfo: [NSLocalizedDescriptionKey: "Lancez Rclone GUI puis réessayez (streaming indisponible)."]
+            userInfo: [NSLocalizedDescriptionKey: "Lancez Tsubame Cloud puis réessayez (streaming indisponible)."]
         )
     }
 
@@ -610,7 +611,7 @@ public enum FileProviderBridge {
                     domain: NSFileProviderErrorDomain,
                     code: NSFileProviderError.serverUnreachable.rawValue,
                     userInfo: [
-                        NSLocalizedDescriptionKey: "Lancez Rclone GUI puis réessayez (l'app n'est pas active).",
+                        NSLocalizedDescriptionKey: "Lancez Tsubame Cloud puis réessayez (l'app n'est pas active).",
                         Self.appInactiveErrorKey: true,
                     ]
                 )
@@ -629,7 +630,7 @@ public enum FileProviderBridge {
         throw NSError(
             domain: NSFileProviderErrorDomain,
             code: NSFileProviderError.serverUnreachable.rawValue,
-            userInfo: [NSLocalizedDescriptionKey: "Lancez Rclone GUI puis réessayez (listing indisponible)."]
+            userInfo: [NSLocalizedDescriptionKey: "Lancez Tsubame Cloud puis réessayez (listing indisponible)."]
         )
     }
 

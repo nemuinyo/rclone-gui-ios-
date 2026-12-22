@@ -21,7 +21,7 @@ struct SubscriptionGate<Content: View>: View {
     }
 
     var body: some View {
-        if subs.snapshot.isUnlocked {
+        if ForkConfig.freeUnlocked || subs.snapshot.isUnlocked {
             content()
         } else {
             PaywallView()

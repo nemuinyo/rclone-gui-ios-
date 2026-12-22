@@ -21,7 +21,7 @@ final class NetworkReachability: @unchecked Sendable {
     static let shared = NetworkReachability()
 
     private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "com.rougetet.rclone-gui.reachability")
+    private let queue = DispatchQueue(label: "com.nemuinyo.tsubame-cloud.reachability")
     private let lock = NSLock()
     private var _isExpensive = false
     private var _isConstrained = false

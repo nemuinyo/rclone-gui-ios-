@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tsubame Cloud — client rclone libre (fork non officiel)</title>
+<meta name="description" content="Tsubame Cloud est un fork libre, gratuit et déverrouillé du client rclone pour iOS et macOS. Non affilié au projet rclone ni au projet d’origine."/>
+<meta name="theme-color" content="#1E1B4B"/>
+<link rel="icon" href="icon.png"/>
+<style>
+  :root{--bg:#0f1024;--panel:#181a38;--ink:#f5f3ff;--muted:#b9b6d6;--accent:#f4a261;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+  .brand img{width:44px;height:44px;border-radius:11px}
+  nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  a{color:var(--accent)}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.12;letter-spacing:-.02em;margin:40px 0 12px}
+  h2{font-size:22px;margin:38px 0 10px}
+  p,li{color:#e7e4f7}
+  .muted{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+  .pill{display:inline-block;background:rgba(244,162,97,.16);color:var(--accent);border:1px solid rgba(244,162,97,.35);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+  footer{margin:48px 0 34px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="icon.png" alt="Tsubame Cloud"/>Tsubame Cloud</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="privacy.html">Confidentialité</a>
+    <a href="transparency.html">Transparence</a>
+    <a href="https://github.com/nemuinyo/rclone-gui-ios-">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <span class="pill">Fork non officiel · gratuit et déverrouillé</span>
+  <h1>Un client rclone libre pour iOS et macOS</h1>
+  <p class="muted">Tsubame Cloud est un fork indépendant et gratuit du client iOS/macOS rclone-gui-ios. Toutes les fonctions sont déverrouillées, sans abonnement ni achat intégré.</p>
+
+  <div class="card">
+    <h2>Fonctions</h2>
+    <ul>
+      <li>Parcourir, transférer et sauvegarder des fichiers sur 70+ backends rclone (S3, R2, B2, Drive, Dropbox, OneDrive, WebDAV, SFTP…).</li>
+      <li>Intégration FileProvider dans l’app Fichiers iOS.</li>
+      <li>Configuration rclone chiffrée au repos sur l’appareil, clé dans le trousseau.</li>
+      <li>PhotoSync, lecture audio/vidéo et streaming via un serveur local loopback.</li>
+      <li>Localisation japonaise complète, en plus du français et de l’anglais.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Vie privée et transparence</h2>
+    <p>Aucun serveur dorsal, aucune analytique, aucun compte. Consultez la <a href="privacy.html">politique de confidentialité</a> et la page <a href="transparency.html">transparence</a>.</p>
+  </div>
+
+  <h2>Code source et licence</h2>
+  <p>Le code est publié sous licence MPL-2.0 sur <a href="https://github.com/nemuinyo/rclone-gui-ios-">github.com/nemuinyo/rclone-gui-ios-</a>. Ce fork est basé sur le projet amont <a href="https://github.com/VitalysRDT/rclone-gui-ios">VitalysRDT/rclone-gui-ios</a>.</p>
+  <p class="muted">Tsubame Cloud n’est ni affilié ni approuvé par le projet rclone, son auteur, ni l’auteur du projet d’origine. « rclone » est une marque de Nick Craig-Wood.</p>
+</main>
+<footer><div class="wrap">© 2026 nemuinyo · Fork non officiel de rclone-gui-ios (MPL-2.0).</div></footer>
+</body>
+</html>

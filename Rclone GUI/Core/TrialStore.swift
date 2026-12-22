@@ -32,8 +32,8 @@ public nonisolated enum TrialStore {
     public static let duration: TimeInterval = 7 * 24 * 3600
 
     // Tags Keychain (kSecAttrService). Distincts du master key rclone.
-    private static let startService = "com.rougetet.rclone-gui.trial.start"
-    private static let lastSeenService = "com.rougetet.rclone-gui.trial.lastseen"
+    private static let startService = "com.nemuinyo.tsubame-cloud.trial.start"
+    private static let lastSeenService = "com.nemuinyo.tsubame-cloud.trial.lastseen"
 
     // Clés iCloud Key-Value Store.
     private static let startKVSKey = "trial.startDate"

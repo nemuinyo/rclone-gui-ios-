@@ -341,7 +341,7 @@ public enum GhostVault {
     /// rend impossible ici : `UIDevice` est `MainActor` alors que `seal(...)`
     /// doit rester synchrone et nonisolated. Le Keychain règle les deux.
     private nonisolated static func stableDeviceIdentifier() -> String {
-        let key = "com.rougetet.rclone-gui.device-id"
+        let key = "com.nemuinyo.tsubame-cloud.device-id"
         if let existing = try? Keychain.readString(service: key, account: "device"), !existing.isEmpty {
             return existing
         }

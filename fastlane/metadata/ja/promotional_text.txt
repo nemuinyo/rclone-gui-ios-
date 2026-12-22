@@ -1,1 +1,1 @@
-S3、Drive、Dropbox、Filen、Internxt、Drime、Storjなど70以上のクラウドに対応。iOSの「ファイル」App内でエンドツーエンド暗号化、PhotoSyncとオフラインストリーミングにも対応。
+Tsubame Cloudはrclone iOS/macOSクライアントの無料・全機能解放フォークです。「ファイル」App連携、暗号化設定、PhotoSync、ストリーミングを搭載。サブスクリプションなし、追跡なし、バックエンドなし。

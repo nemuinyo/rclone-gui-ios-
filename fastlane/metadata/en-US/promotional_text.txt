@@ -1,1 +1,1 @@
-S3, Drive, Dropbox, Filen, Internxt, Drime, Storj and 70+ clouds — files end-to-end encrypted inside the iOS Files app, with PhotoSync and offline streaming.
+Tsubame Cloud is a free, unlocked fork of the rclone iOS/macOS client. All features included: Files app integration, encrypted configuration, PhotoSync and streaming. No subscription, no tracking, no backend.

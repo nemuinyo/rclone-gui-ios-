@@ -18,7 +18,7 @@ import Foundation
 public enum AppGroup {
     /// Shared App Group identifier. Update both this constant and the
     /// `com.apple.security.application-groups` entitlement together.
-    public nonisolated static let identifier = "group.com.rougetet.rclone-gui"
+    public nonisolated static let identifier = "group.com.nemuinyo.tsubame-cloud"
 
     /// Keychain access group for credentials shared between app and extension.
     public nonisolated static var keychainAccessGroup: String? {
@@ -72,7 +72,7 @@ public enum AppGroup {
 
     /// Path inside the App Group for the SwiftData store.
     public nonisolated static var swiftDataStoreURL: URL {
-        applicationSupportURL.appending(path: "RcloneGUI.store")
+        applicationSupportURL.appending(path: "TsubameCloud.store")
     }
 
     /// Path for the thumbnail cache.
@@ -168,7 +168,7 @@ public enum AppGroup {
 
     /// Nom de la Darwin notification postée par l'extension FileProvider
     /// pour signaler une nouvelle demande de fetch à l'app principale.
-    public static let fileProviderFetchRequestNotification = "com.rougetet.rclone-gui.fp.fetch-request"
+    public static let fileProviderFetchRequestNotification = "com.nemuinyo.tsubame-cloud.fp.fetch-request"
 
     /// Writable Application Support directory inside the group container.
     /// CoreData/SwiftData will not reliably create this nested directory on

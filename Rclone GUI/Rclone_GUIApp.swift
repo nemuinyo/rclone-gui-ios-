@@ -42,7 +42,7 @@ struct Rclone_GUIApp: App {
         // .none here, SwiftData detects the entitlement and tries to mirror
         // every entity through CloudKit, crashing at container init.
         let modelConfiguration = ModelConfiguration(
-            "RcloneGUI",
+            "TsubameCloud",
             schema: schema,
             isStoredInMemoryOnly: false,
             allowsSave: true,

@@ -170,7 +170,7 @@ enum DemoSeeder {
             try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
             if !fm.fileExists(atPath: url.path) {
                 if file.path.hasSuffix(".txt") || file.path.hasSuffix(".md") {
-                    let body = "Rclone GUI — fichier de démonstration.\nCe contenu sert uniquement aux captures App Store.\n"
+                    let body = "Tsubame Cloud — fichier de démonstration.\nCe contenu sert uniquement aux captures App Store.\n"
                     try? Data(body.utf8).write(to: url)
                 } else {
                     // Sparse file: realistic logical size, ~zero bytes on disk.

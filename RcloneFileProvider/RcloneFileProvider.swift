@@ -73,7 +73,7 @@ public final class RcloneFileProvider: NSObject, NSFileProviderReplicatedExtensi
             let item = RcloneItem(
                 id: NSFileProviderItemIdentifier.rootContainer,
                 parentID: NSFileProviderItemIdentifier.rootContainer,
-                displayName: "Rclone GUI",
+                displayName: "Tsubame Cloud",
                 isDirectory: true,
                 size: 0,
                 modTime: Date.distantPast

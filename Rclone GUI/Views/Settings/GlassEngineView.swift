@@ -21,8 +21,8 @@ struct GlassEngineView: View {
     @State private var remotes: [RemoteRow] = []
     @State private var remotesLoaded = false
 
-    private let transparencyURL = URL(string: "https://rclone.rougetet.com/transparency.html")!
-    private let sourceURL = URL(string: "https://github.com/VitalysRDT/rclone-gui-ios")!
+    private let transparencyURL = URL(string: "https://github.com/nemuinyo/rclone-gui-ios-/blob/main/TRANSPARENCY.md")!
+    private let sourceURL = URL(string: "https://github.com/nemuinyo/rclone-gui-ios-")!
 
     private struct RemoteRow: Identifiable {
         let name: String

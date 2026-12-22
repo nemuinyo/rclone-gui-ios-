@@ -1,1 +1,1 @@
-S3, Drive, Dropbox, Filen, Internxt, Drime, Storj y más de 70 nubes — archivos cifrados de extremo a extremo en Archivos de iOS, con PhotoSync y streaming offline.
+Tsubame Cloud es un fork gratuito y desbloqueado del cliente rclone para iOS/macOS. Todas las funciones incluidas: app Archivos, configuración cifrada, PhotoSync y streaming. Sin suscripción, sin rastreo y sin servidor.

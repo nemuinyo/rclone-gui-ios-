@@ -479,7 +479,7 @@ struct PaywallView: View {
                 .font(.system(size: 11))
                 Text("·").foregroundStyle(.secondary).font(.system(size: 11))
                 Button("Politique de confidentialité") {
-                    openURL("https://vitalysrdt.github.io/rclone-gui-ios/privacy.html")
+                    openURL("https://github.com/nemuinyo/rclone-gui-ios-/blob/main/docs/privacy.html")
                 }
                 .font(.system(size: 11))
             }
@@ -549,7 +549,7 @@ struct PaywallView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             Button("Voir le code source (libre)") {
-                openURL("https://github.com/VitalysRDT/rclone-gui-ios")
+                openURL("https://github.com/nemuinyo/rclone-gui-ios-")
             }
             .font(.system(size: 11, weight: .medium))
             .foregroundStyle(RG.accent)
@@ -567,12 +567,12 @@ struct PaywallView: View {
     private static var discountRequestURL: URL? {
         var components = URLComponents()
         components.scheme = "mailto"
-        components.path = "vitalys@rougetet.com"
-        let subject = String(localized: "Rclone GUI — Demande de réduction (selon mes moyens)")
+        components.path = ""
+        let subject = String(localized: "Tsubame Cloud — Demande de réduction (selon mes moyens)")
         let body = String(localized: """
         Bonjour,
 
-        J'aimerais utiliser Rclone GUI mais le plein tarif est au-dessus de mes moyens en ce moment (par ex. étudiant·e, emploi précaire ou chômage).
+        J'aimerais utiliser Tsubame Cloud mais le plein tarif est au-dessus de mes moyens en ce moment (par ex. étudiant·e, emploi précaire ou chômage).
         Serait-il possible d'obtenir un code de réduction ?
 
         Merci beaucoup pour cette app,

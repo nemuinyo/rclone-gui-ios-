@@ -1,79 +1,62 @@
-# Rclone GUI
+# Tsubame Cloud
 
-A native iOS & macOS client for [rclone](https://rclone.org) — browse, stream,
-transfer and back up files across 80+ cloud storage backends (S3, R2, Google
-Drive, Dropbox, SFTP, B2, crypt…), with your configuration encrypted on-device.
+[rclone](https://rclone.org) のネイティブ iOS / macOS クライアント
+[rclone-gui-ios](https://github.com/VitalysRDT/rclone-gui-ios) の**非公式・無料・全機能解放フォーク**です。
+S3 / R2 / Google Drive / Dropbox / OneDrive / WebDAV / SFTP など 70 以上の
+クラウドストレージを、端末内で暗号化した設定のまま扱えます。
 
-[**rclone.rougetet.com**](https://rclone.rougetet.com) · [Download on the App Store](https://apps.apple.com/app/id6770088773)
+> **Tsubame Cloud は上流プロジェクトおよび rclone プロジェクトとは提携しておらず、承認も受けていません。**
+> 「Rclone GUI」の名称・アイコン・App Store 掲載・バンドル ID は上流の独占物であり、本フォークでは使用していません。
+> 「rclone」は Nick Craig-Wood の商標です。詳細は [TRADEMARKS.md](TRADEMARKS.md) と [NOTICE.md](NOTICE.md) を参照してください。
 
-## Highlights
+## このフォークの特徴
 
-- **Privacy-first**: your `rclone.conf` is encrypted at rest (ChaChaPoly,
-  key in the Keychain / Secure Enclave). Keys and credentials never leave
-  the device — there is no backend.
-- **Real rclone inside**: the actual rclone engine (v1.68) compiled to a
-  native framework via gomobile — including full `crypt` support with
-  on-the-fly decryption.
-- **Encrypted configs supported**: imports `RCLONE_ENCRYPT_V0` configuration
-  files (`rclone config encryption set`) with in-app password decryption.
-- **Files.app integration**: every remote is exposed as a FileProvider domain.
-- **PhotoSync**: opportunistic photo-library backup to any remote.
-- **Streaming**: audio/video streaming through a loopback HTTP server,
-  including from crypt remotes.
+- **無料・全機能解放**: サブスクリプション、ペイウォール、アプリ内課金はありません。
+- **日本語ローカライズ**: String Catalog の不足翻訳 367 件を補完し、日本語 UI を整備しています。
+- **独立したブランド**: アプリ名「Tsubame Cloud」、独自アイコン、独自 Bundle ID / App Group / Keychain / StoreKit ID を使用します。
+- **プライバシー重視**: バックエンドなし、分析 SDK なし、トラッキングなし、アカウント不要。
+- **ファイル App 連携 / PhotoSync / ストリーミング**: 上流の機能をそのまま利用できます。
+- **上流追従しやすい構成**: フォーク独自の変更は `fork/` と `scripts/fork/` に分離し、上流マージ後にスクリプトで再適用できます。
 
-The app is paid (subscription) on the App Store; the source is open under
-the MPL-2.0. Those two things are compatible: what you pay for is the signed,
-auto-updating, officially supported build. You are free to build it yourself.
+## 上流からの主な差分
 
-## Building
+| 項目 | 内容 |
+|---|---|
+| 名称・識別子 | `fork/brand.json` と `scripts/fork/apply-brand.py` で置換 |
+| 日本語訳 | `fork/ja_overrides.json` + `fork/extra_strings.json` と `scripts/fork/apply-locales.py` |
+| 課金ゲート無効化 | `Rclone GUI/Core/ForkConfig.swift` / `RcloneFileProvider/ForkConfig.swift` の `freeUnlocked = true` |
+| アイコン | `scripts/fork/generate-appicon.py`（ツバメのシルエット） |
+| App Store メタデータ | `fork/metadata.json` + `scripts/fork/apply-metadata.py` |
+| 公開ドキュメント | `fork/docs/` + `scripts/fork/apply-site.py` |
+
+上流の同期手順と AI エージェント向けルールは [AGENTS.md](AGENTS.md) を参照してください。
+
+## ビルド
 
 ```bash
-./scripts/build-rclone.sh        # builds Frameworks/RcloneKit.xcframework (Go ≥1.22)
-open "Rclone GUI.xcodeproj"      # build the "Rclone GUI" scheme (Xcode 26+)
+./scripts/build-rclone.sh        # Frameworks/RcloneKit.xcframework を生成（Go 1.26 推奨）
+open "Rclone GUI.xcodeproj"      # 内部スキーム名は互換性のため "Rclone GUI" のまま
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and guidelines.
+- 署名なし IPA は GitHub Actions の `Build Unsigned IPA`（`.github/workflows/build-ipa.yml`）から作成できます。
+- 署名付きリリースは `scripts/release-archive.sh` を使用します（Apple Developer Program と独自 App ID の設定が必要です）。
+- Xcode プロジェクトの内部ターゲット名・スキーム名は上流追従のため変更していません。表示名は `Tsubame Cloud` です。
 
-## Version history
+## ライセンス・商標・プライバシー
 
-The full changelog lives at [rclone.rougetet.com/#versions](https://rclone.rougetet.com/#versions)
-and in-app under **Settings → Version history**.
+- コード: [MPL-2.0](LICENSE)（上流コード © Vitalys Rougetet—De Troyane および貢献者、フォーク変更 © 2026 nemuinyo）
+- 帰属・フォーク告知: [NOTICE.md](NOTICE.md)
+- 上流の商標方針: [TRADEMARKS.md](TRADEMARKS.md)
+- プライバシーポリシー: [docs/privacy.html](docs/privacy.html)
+- ネットワーク透明性: [TRANSPARENCY.md](TRANSPARENCY.md) / [docs/transparency.html](docs/transparency.html)
+- 不具合・要望: [GitHub Issues](https://github.com/nemuinyo/rclone-gui-ios-/issues)
 
-- **2.1** — Edit a remote: a new “Manage remotes” screen to fix a setting or re-authorize
-  an expired OAuth account without recreating everything (existing secrets stay hidden).
-  Plus Remote Lens (preview a remote file — image EXIF, PDF first page — via partial reads)
-  and a fix for deletion/trash silently doing nothing.
-- **2.0** — Transparency, zero phone-home: a live in-app monitor + a reproducible,
-  independently verifiable native build. Plus Handoff (transfer your encrypted config
-  between devices via QR/AirDrop/file), Ghost Vault (encrypted config backup to a remote),
-  smarter downloads (automatic network/battery/thermal management + reliable folder
-  downloads), fixed iCloud Drive sign-in (regular Apple ID password + in-app 2FA prompt),
-  and visible skipped photos in PhotoSync.
-- **1.9.2** — Folder-download progress bar (folder size precomputed before the transfer).
-- **1.9.1** — Fix: first-launch “rclone catalog unavailable” error when creating your first remote.
-- **1.9** — Rebuilt video player (VLCKit 4: robust 4K MKV/HEVC, crackle-free audio),
-  video Picture-in-Picture, more reliable “Open in another app”, and background audio.
-- **1.8** — Pro Transfers: a queue with adjustable concurrency and drag-and-drop reordering.
-- **1.7** — Download entire folders in one go (recursive).
-- **1.6** — Connect with a file (SSH private key, service-account JSON, TLS cert…) imported straight from Files.
-- **1.5** — Built-in multi-format video player (MKV, AVI, WebM, TS…) with subtitles and audio tracks.
-- **1.4** — New clouds: Drime, Internxt and Filen (Internxt and Filen are end-to-end encrypted).
-- **1.3** — Fix: importing a password-encrypted rclone configuration no longer crashes the app.
-- **1.2** — Native macOS app (Apple Silicon): sidebar layout and Finder integration.
-- **1.1** — Full English localization (follows your device language).
-- **1.0** — First public release: native rclone client, 70+ backends, Files integration,
-  end-to-end crypt encryption, photo sync, Face ID, zero tracking.
+## English summary
 
-## License & trademarks
-
-- Code: [MPL-2.0](LICENSE).
-- Name, icon, screenshots, App Store listing and bundle identifiers are
-  **not** covered by the license — see [TRADEMARKS.md](TRADEMARKS.md).
-- “rclone” is a trademark of Nick Craig-Wood; this project is independent
-  and not endorsed by the rclone project.
-
-## Privacy
-
-The privacy policy lives at
-[vitalysrdt.github.io/rclone-gui-ios/privacy.html](https://vitalysrdt.github.io/rclone-gui-ios/privacy.html)
-(source: [docs/privacy.md](docs/privacy.md)).
+Tsubame Cloud is an unofficial, free, unlocked fork of
+[rclone-gui-ios](https://github.com/VitalysRDT/rclone-gui-ios) for iOS and
+macOS. It uses its own app name, icon, bundle identifiers and App Store
+metadata, includes complete Japanese localization, and removes subscription
+gating. It is not affiliated with or endorsed by the original author or the
+rclone project. Source code is licensed under MPL-2.0. See
+[NOTICE.md](NOTICE.md) and [AGENTS.md](AGENTS.md) for details.

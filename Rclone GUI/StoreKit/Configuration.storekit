@@ -8,24 +8,24 @@
       "internalID" : "21F7A201",
       "localizations" : [
         {
-          "description" : "Déverrouille Rclone GUI à vie — paiement unique, sans abonnement",
+          "description" : "Déverrouille Tsubame Cloud à vie — paiement unique, sans abonnement",
           "displayName" : "À vie",
           "locale" : "fr_FR"
         },
         {
-          "description" : "Unlock Rclone GUI forever — one-time purchase, no subscription",
+          "description" : "Unlock Tsubame Cloud forever — one-time purchase, no subscription",
           "displayName" : "Lifetime",
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.rougetet.rclone_gui.premium.lifetime",
+      "productID" : "com.nemuinyo.tsubame_cloud.premium.lifetime",
       "referenceName" : "Premium Lifetime",
       "type" : "NonConsumable"
     }
   ],
   "settings" : {
     "_applicationInternalID" : "0000000000",
-    "_developerTeamID" : "B897YNXQ77",
+    "_developerTeamID" : "",
     "_failTransactionsEnabled" : false,
     "_lastSynchronizedDate" : 0,
     "_locale" : "fr_FR",
@@ -37,17 +37,17 @@
       "id" : "21F7A001",
       "localizations" : [
         {
-          "description" : "Accès complet à Rclone GUI",
-          "displayName" : "Rclone GUI Premium",
+          "description" : "Accès complet à Tsubame Cloud",
+          "displayName" : "Tsubame Cloud Premium",
           "locale" : "fr_FR"
         },
         {
-          "description" : "Full access to Rclone GUI",
-          "displayName" : "Rclone GUI Premium",
+          "description" : "Full access to Tsubame Cloud",
+          "displayName" : "Tsubame Cloud Premium",
           "locale" : "en_US"
         }
       ],
-      "name" : "Rclone GUI Premium",
+      "name" : "Tsubame Cloud Premium",
       "subscriptions" : [
         {
           "adHocOffers" : [],
@@ -73,7 +73,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.rougetet.rclone_gui.premium.monthly",
+          "productID" : "com.nemuinyo.tsubame_cloud.premium.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Premium Monthly",
           "subscriptionGroupID" : "21F7A001",
@@ -99,7 +99,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.rougetet.rclone_gui.premium.yearly",
+          "productID" : "com.nemuinyo.tsubame_cloud.premium.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Premium Yearly",
           "subscriptionGroupID" : "21F7A001",

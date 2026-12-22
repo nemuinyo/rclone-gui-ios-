@@ -1,23 +1,20 @@
 //
 //  ContactSupportView.swift
-//  Rclone GUI — Views/Settings
+//  Tsubame Cloud — Views/Settings
 //
-//  Page « Contacter le développeur » : ouvre le client mail avec un
-//  sujet pré-rempli (version + build + OS) pour que les rapports de
-//  bug arrivent directement exploitables.
+//  Fork support page: upstream's personal e-mail is replaced by the fork's
+//  public GitHub issue tracker (ForkConfig.issuesURL).
 //
 
 import SwiftUI
-#if canImport(UIKit)
-import UIKit
-#elseif canImport(AppKit)
-import AppKit
-#endif
 
 struct ContactSupportView: View {
-    private static let supportEmail = "vitalys@rougetet.com"
+    @Environment(\.openURL) private var openURL
 
-    @State private var copied = false
+    private var issuesDisplayURL: String {
+        ForkConfig.issuesURL.absoluteString
+            .replacingOccurrences(of: "https://", with: "")
+    }
 
     var body: some View {
         ScrollView {
@@ -26,27 +23,27 @@ struct ContactSupportView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Button {
-                        openMail()
+                        openURL(ForkConfig.issuesURL)
                     } label: {
                         HStack(spacing: 12) {
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
                                 .fill(.blue)
                                 .frame(width: 28, height: 28)
                                 .overlay {
-                                    Image(systemName: "envelope.fill")
-                                        .font(.system(size: 13, weight: .semibold))
+                                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                                        .font(.system(size: 12, weight: .semibold))
                                         .foregroundStyle(.white)
                                 }
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Écrire un e-mail")
+                                Text("Ouvrir une issue GitHub")
                                     .font(.system(size: 16))
                                     .foregroundStyle(.primary)
-                                Text(Self.supportEmail)
+                                Text(verbatim: issuesDisplayURL)
                                     .font(.system(size: 13))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "arrow.up.right")
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(.tertiary)
                         }
@@ -56,18 +53,7 @@ struct ContactSupportView: View {
                     .buttonStyle(.plain)
                     .background(Color.rgGroupedRowBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-                    Button {
-                        copyAddress()
-                    } label: {
-                        Label(copied ? String(localized: "Adresse copiée") : String(localized: "Copier l'adresse"),
-                              systemImage: copied ? "checkmark" : "doc.on.doc")
-                            .font(.footnote)
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(RG.accent)
-                    .padding(.leading, 4)
-
-                    Text("Le sujet inclut automatiquement la version de l'app pour accélérer le diagnostic. Réponse généralement sous quelques jours.")
+                    Text("Les rapports de bugs et demandes passent par les issues GitHub du dépôt (fork non officiel).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -101,48 +87,6 @@ struct ContactSupportView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-        }
-    }
-
-    /// Sujet : « Rclone GUI 1.3 (8) — iOS 27.0 » ; corps vide.
-    static var mailtoURL: URL? {
-        let info = Bundle.main.infoDictionary
-        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = info?["CFBundleVersion"] as? String ?? "?"
-        #if os(iOS)
-        let os = "iOS \(UIDevice.current.systemVersion)"
-        #else
-        let v = ProcessInfo.processInfo.operatingSystemVersion
-        let os = "macOS \(v.majorVersion).\(v.minorVersion)"
-        #endif
-        let subject = "Rclone GUI \(version) (\(build)) — \(os)"
-        var components = URLComponents()
-        components.scheme = "mailto"
-        components.path = supportEmail
-        components.queryItems = [URLQueryItem(name: "subject", value: subject)]
-        return components.url
-    }
-
-    private func openMail() {
-        guard let url = Self.mailtoURL else { return }
-        #if canImport(UIKit)
-        UIApplication.shared.open(url)
-        #elseif canImport(AppKit)
-        NSWorkspace.shared.open(url)
-        #endif
-    }
-
-    private func copyAddress() {
-        #if canImport(UIKit)
-        UIPasteboard.general.string = Self.supportEmail
-        #elseif canImport(AppKit)
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(Self.supportEmail, forType: .string)
-        #endif
-        copied = true
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            copied = false
         }
     }
 }

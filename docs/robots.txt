@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rclone.rougetet.com/sitemap.xml
+Sitemap: https://nemuinyo.github.io/rclone-gui-ios-/sitemap.xml

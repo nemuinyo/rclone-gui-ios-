@@ -10,11 +10,11 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.rougetet.rclone-gui</string>
+		<string>group.com.nemuinyo.tsubame-cloud</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)com.rougetet.rclone-gui</string>
+		<string>$(AppIdentifierPrefix)com.nemuinyo.tsubame-cloud</string>
 	</array>
 </dict>
 </plist>

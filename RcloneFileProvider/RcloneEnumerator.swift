@@ -19,7 +19,7 @@ import FileProvider
 import OSLog
 
 private let fileProviderLog = Logger(
-    subsystem: "com.rougetet.rclone-gui",
+    subsystem: "com.nemuinyo.tsubame-cloud",
     category: "fileprovider"
 )
 
@@ -270,7 +270,7 @@ public final class RcloneEnumerator: NSObject, NSFileProviderEnumerator {
         throw NSError(
             domain: NSFileProviderErrorDomain,
             code: NSFileProviderError.serverUnreachable.rawValue,
-            userInfo: [NSLocalizedDescriptionKey: "Un listing crypt vide doit être vérifié dans Rclone GUI."]
+            userInfo: [NSLocalizedDescriptionKey: "Un listing crypt vide doit être vérifié dans Tsubame Cloud."]
         )
     }
 

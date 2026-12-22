@@ -84,12 +84,12 @@ public nonisolated enum SubscriptionProductID {
     // Apple n'autorise pas les tirets dans les productId IAP (seuls
     // alphanumériques, underscores et points sont valides). Le bundle ID
     // utilise un tiret mais on bascule sur underscore ici.
-    public static let monthly = "com.rougetet.rclone_gui.premium.monthly"
-    public static let yearly = "com.rougetet.rclone_gui.premium.yearly"
+    public static let monthly = "com.nemuinyo.tsubame_cloud.premium.monthly"
+    public static let yearly = "com.nemuinyo.tsubame_cloud.premium.yearly"
     /// Achat unique « à vie » (non-consommable). Déverrouille l'app de façon
     /// permanente : pas d'expiration, pas de renouvellement. Résolu comme
     /// `.active` par refreshEntitlements et prioritaire sur tout abonnement.
-    public static let lifetime = "com.rougetet.rclone_gui.premium.lifetime"
+    public static let lifetime = "com.nemuinyo.tsubame_cloud.premium.lifetime"
     public static let all: [String] = [monthly, yearly, lifetime]
 
     /// Vrai pour le produit non-consommable « à vie ». Utilisé pour adapter

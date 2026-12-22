@@ -154,7 +154,7 @@ public enum CrashReporter {
         #endif
 
         var report = """
-        Rclone GUI — Rapport de crash
+        Tsubame Cloud — Rapport de crash
         =============================
         App        : \(version) (\(build))
         Système    : \(osText)

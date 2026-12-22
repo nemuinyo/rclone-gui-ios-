@@ -1,0 +1,22 @@
+{
+  "displayName": "Tsubame Cloud",
+  "displayNameCompact": "TsubameCloud",
+  "upstreamDisplayName": "Rclone GUI",
+  "upstreamDisplayNameCompact": "RcloneGUI",
+  "bundleIDPrefix": "com.nemuinyo.tsubame-cloud",
+  "upstreamBundleIDPrefix": "com.rougetet.rclone-gui",
+  "storeKitPrefix": "com.nemuinyo.tsubame_cloud",
+  "upstreamStoreKitPrefix": "com.rougetet.rclone_gui",
+  "repositoryURL": "https://github.com/nemuinyo/rclone-gui-ios-",
+  "privacyURL": "https://github.com/nemuinyo/rclone-gui-ios-/blob/main/docs/privacy.html",
+  "transparencyURL": "https://github.com/nemuinyo/rclone-gui-ios-/blob/main/TRANSPARENCY.md",
+  "issuesURL": "https://github.com/nemuinyo/rclone-gui-ios-/issues",
+  "upstreamRepositoryURL": "https://github.com/VitalysRDT/rclone-gui-ios",
+  "upstreamWebsiteURL": "https://rclone.rougetet.com",
+  "upstreamWebsiteHost": "rclone.rougetet.com",
+  "upstreamPrivacyURL": "https://vitalysrdt.github.io/rclone-gui-ios/privacy.html",
+  "upstreamSupportEmail": "vitalys@rougetet.com",
+  "upstreamPlaceholder": "rclonegui-vitalys",
+  "forkPlaceholder": "tsubame-cloud-demo",
+  "developmentTeam": ""
+}

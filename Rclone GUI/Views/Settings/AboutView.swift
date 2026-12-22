@@ -17,18 +17,18 @@ struct AboutView: View {
     var body: some View {
         Form {
             Section("Versions") {
-                LabeledContent("Rclone GUI", value: appVersion)
+                LabeledContent("Tsubame Cloud", value: appVersion)
                 LabeledContent("rclone (librclone)", value: rcloneVersion)
             }
 
             Section("Liens") {
-                Link(destination: URL(string: "https://rclone.rougetet.com")!) {
-                    Label("rclone.rougetet.com", systemImage: "globe")
+                Link(destination: URL(string: "https://github.com/nemuinyo/rclone-gui-ios-")!) {
+                    Label("github.com/nemuinyo/rclone-gui-ios-", systemImage: "globe")
                 }
-                Link(destination: URL(string: "https://rclone.rougetet.com/transparency.html")!) {
+                Link(destination: URL(string: "https://github.com/nemuinyo/rclone-gui-ios-/blob/main/TRANSPARENCY.md")!) {
                     Label("Transparence & vie privée", systemImage: "lock.shield")
                 }
-                Link(destination: URL(string: "https://github.com/VitalysRDT/rclone-gui-ios")!) {
+                Link(destination: URL(string: "https://github.com/nemuinyo/rclone-gui-ios-")!) {
                     Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
                 Link(destination: URL(string: "https://rclone.org")!) {

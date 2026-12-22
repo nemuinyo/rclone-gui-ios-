@@ -131,8 +131,8 @@ extension PhotoSyncService {
                     : "\(uploaded) photos sauvegardées."
             } else if uploaded == 0 {
                 content.body = failed == 1
-                    ? "1 échec — voir les détails dans Rclone GUI."
-                    : "\(failed) échecs — voir les détails dans Rclone GUI."
+                    ? "1 échec — voir les détails dans Tsubame Cloud."
+                    : "\(failed) échecs — voir les détails dans Tsubame Cloud."
             } else {
                 content.body = "\(uploaded) sauvegardée(s), \(failed) échec(s)."
             }

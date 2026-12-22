@@ -19,7 +19,7 @@ import Security
 public actor ConfigStore {
     public static let shared = ConfigStore()
 
-    private let masterKeyTag = "com.rougetet.rclone-gui.master-key"
+    private let masterKeyTag = "com.nemuinyo.tsubame-cloud.master-key"
 
     private init() {}
 

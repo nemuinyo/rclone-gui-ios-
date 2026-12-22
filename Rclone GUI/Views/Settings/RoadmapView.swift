@@ -14,7 +14,7 @@ import SwiftUI
 
 struct RoadmapView: View {
     @Environment(\.openURL) private var openURL
-    private let fullURL = URL(string: "https://rclone.rougetet.com/#roadmap")!
+    private let fullURL = URL(string: "https://github.com/nemuinyo/rclone-gui-ios-/issues")!
 
     private struct Item: Identifiable {
         let id = UUID()
@@ -26,7 +26,7 @@ struct RoadmapView: View {
     var body: some View {
         List {
             Section {
-                Text("Ce qui arrive dans Rclone GUI. Tout reste privacy-first, open source et sans serveur.")
+                Text("Ce qui arrive dans Tsubame Cloud. Tout reste privacy-first, open source et sans serveur.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

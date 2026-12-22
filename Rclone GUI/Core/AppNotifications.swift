@@ -9,6 +9,6 @@
 import Foundation
 
 extension Notification.Name {
-    nonisolated static let rcloneConfigurationDidChange = Notification.Name("com.rougetet.rclone-gui.configuration-did-change")
-    nonisolated static let ghostVaultDidChange = Notification.Name("com.rougetet.rclone-gui.ghost-vault-did-change")
+    nonisolated static let rcloneConfigurationDidChange = Notification.Name("com.nemuinyo.tsubame-cloud.configuration-did-change")
+    nonisolated static let ghostVaultDidChange = Notification.Name("com.nemuinyo.tsubame-cloud.ghost-vault-did-change")
 }

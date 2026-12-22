@@ -1,49 +1,7 @@
-Rclone GUI ist ein nativer, quelloffener iOS-Client für rclone, das Referenztool zur Verwaltung deiner privaten Cloud-Speicher. Verbinde Amazon S3, Backblaze B2, Cloudflare R2, Storj, Wasabi, Dropbox, Google Drive, Microsoft OneDrive, pCloud, Mega, Box, Filen, Internxt, Drime, SFTP, WebDAV und über 70 weitere Dienste direkt von deinem iPhone aus, ohne Vermittler.
+Tsubame Cloud ist ein unabhängiger, freier Open-Source-Client für rclone unter iOS und macOS. Durchsuchen, übertragen und sichern Sie Dateien in über 70 Cloud-Speichern wie Amazon S3, Cloudflare R2, Backblaze B2, Google Drive, Dropbox, Microsoft OneDrive, WebDAV und SFTP.
 
-PREMIUM-ABONNEMENT ERFORDERLICH
-Alle Funktionen von Rclone GUI (Remote-Verwaltung, Übertragungen, „Dateien"-Integration, PhotoSync, Crypt-Entschlüsselung, Streaming usw.) erfordern ein Premium-Abonnement.
+Dieser Fork ist vollständig freigeschaltet: Alle Funktionen stehen ohne Abonnement oder In-App-Kauf zur Verfügung. Die rclone-Konfiguration wird auf dem Gerät verschlüsselt gespeichert, PhotoSync sichert Ihre Fotomediathek auf Ihre eigenen Remotes und der integrierte Player streamt Audio und Video über einen lokalen Loopback-Server.
 
-• 7 Tage kostenlos testen, danach 1,99 €/Monat oder 19,99 €/Jahr
-• Automatische Verlängerung, jederzeit kündbar unter Einstellungen → Apple-ID → Abonnements
-• Keine Funktion nutzbar ohne aktives Abonnement (abgesehen vom Onboarding)
+Keine Analytik, kein Tracking, kein Konto und kein Backend-Server.
 
-CRYPT-FIRST-VERSCHLÜSSELUNG (Premium)
-Die Oberfläche basiert auf der rclone-Verschlüsselung „crypt": Verschlüsselte Remotes tragen ein violettes Schloss-Symbol, Dateinamen werden live entschlüsselt für die echte Ordnerstruktur, und Inhalte werden bei der Wiedergabe entschlüsselt, ohne je im Klartext über einen Drittserver zu laufen. Kern ist NaCl secretbox (XSalsa20-Poly1305), lokal von rclone ausgeführt.
-
-INTEGRATION MIT DER „DATEIEN"-APP UNTER IOS (Premium)
-Eine File-Provider-Erweiterung zeigt alle Remotes, auch Crypt-Remotes, in Apples „Dateien"-App. Öffne PDFs direkt aus „Dateien", verschiebe Dokumente per Drag & Drop zwischen Apps und streame Videos und Musik ohne vollständigen Download.
-
-INTELLIGENTE FOTO-SYNCHRONISATION (Premium)
-Synchronisiere neue Fotos und Videos automatisch mit der Cloud deiner Wahl. Adaptives Throttling bei App-Nutzung, Hintergrundausführung, sauberes Fortsetzen nach Netzwerkunterbrechungen.
-
-GEFÜHRTER EINRICHTUNGSASSISTENT (Premium)
-Ein Schritt-für-Schritt-Assistent deckt alle rclone-Backends ab: passende Felder je Remote-Typ, OAuth-Tutorials (Drive, OneDrive, Dropbox), sofortige Validierung. Anleitungen zu Zugangsdaten und ein Remote-Auswahlmenü (Crypt-Tresore, Alias, Union …) vereinfachen die Konfiguration. Importiere bestehende rclone.conf mit einem Klick, inklusive automatischer Migration in den iOS-Schlüsselbund.
-
-FÜR DEINE PRIVATSPHÄRE ENTWICKELT
-- Keine Analytics, keine Tracker, keine SDKs von Drittanbietern
-- Kein Backend-Server: direkte Kommunikation mit deinen Cloud-Diensten
-- Face ID / Touch ID zum Sperren der Konfiguration
-- Konfiguration verschlüsselt im Ruhezustand (ChaCha20-Poly1305 + iOS-Schlüsselbund)
-- OAuth-Zugangsdaten im iOS-Schlüsselbund, niemals in UserDefaults
-- Strenges ATS, keine Netzwerkausnahmen
-
-FUNKTIONEN (alle im Premium-Abonnement enthalten)
-- Über 70 unterstützte rclone-Backends
-- Parallele Übertragungen, Pause, Fortsetzen, Warteschlange
-- Adaptives Bandbreiten-Throttling (Mobilfunk / WLAN)
-- Video- und Audio-Streaming mit Range Requests
-- Integrierte QuickLook-Vorschau
-- Suche, Sortierung und Filter in Ordnern
-- Detaillierte Übertragungsstatistiken
-- Lokale, exportierbare Logs für die Fehlerbehebung
-
-ABONNEMENTBEDINGUNGEN
-Das Rclone GUI Premium-Abonnement verlängert sich automatisch am Ende jedes Zeitraums (1,99 €/Monat oder 19,99 €/Jahr). Die Verlängerung wird innerhalb von 24 Stunden vor Ablauf über deine Apple-ID abgerechnet. Verwalte dein Abonnement und deaktiviere die automatische Verlängerung jederzeit unter Einstellungen → Apple-ID → Abonnements.
-
-Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Datenschutzerklärung: https://vitalysrdt.github.io/rclone-gui-ios/privacy.html
-
-OPEN SOURCE
-Rclone GUI ist vollständig quelloffen: https://github.com/VitalysRDT/rclone-gui-ios
-
-Die App ist nicht mit Apple, Google, Amazon, Microsoft, Dropbox oder anderen Cloud-Anbietern verbunden. „rclone" ist eine Marke von Nick Craig-Wood (Autor von rclone).
+Tsubame Cloud ist ein inoffizieller Fork von Rclone GUI und weder mit dem ursprünglichen Autor noch mit dem rclone-Projekt verbunden oder von ihm unterstützt. Der Quellcode ist unter MPL-2.0 auf GitHub verfügbar.
