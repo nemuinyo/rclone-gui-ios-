@@ -50,7 +50,7 @@ jobs:
     # .xcode-version(27.0) に一致する Xcode を含む xcode-27 イメージ
     # (確保が続けて失敗する場合は macos-26 に戻してもビルド可能)
     runs-on: xcode-27
-    #runs-on: macos-26
+    # runs-on: macos-26
     timeout-minutes: 120
 
     env:
